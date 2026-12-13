@@ -1,5 +1,4 @@
-wrong = [(t, "C" if k == "D" else k) for t, k in rows]
-observed = list(estimate(rows))[-1][3]
-hypothetical = list(estimate(wrong))[-1][3]
-print(observed, hypothetical)
-assert hypothetical > observed
+X = X + rng.normal(0, 0.01, X.shape)
+assert len(np.unique(X, axis=0)) == len(X)
+print(accuracy(KFold(4, shuffle=True, random_state=3)),
+      accuracy(GroupKFold(4)))

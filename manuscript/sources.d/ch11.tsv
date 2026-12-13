@@ -1,0 +1,7 @@
+RONNEBERGER2015|Ronneberger O, Fischer P, Brox T. U-Net: convolutional networks for biomedical image segmentation. *MICCAI 2015* (2015).|arxiv.org/abs/1505.04597
+METRICSRELOADED|Maier-Hein L, Reinke A, Godau P, et al. Metrics reloaded: recommendations for image analysis validation. *Nature Methods* 21:195–212 (2024).|doi.org/10.1038/s41592-023-02151-z
+IBSI2020|Zwanenburg A, Vallières M, Abdalah MA, et al. The Image Biomarker Standardization Initiative: standardized quantitative radiomics for high-throughput image-based phenotyping. *Radiology* 295(2):328–338 (2020).|doi.org/10.1148/radiol.2020191145
+SAM2023|Kirillov A, Mintun E, Ravi N, et al. Segment Anything (2023 preprint).|arxiv.org/abs/2304.02643
+MEDSAM2024|Ma J, He Y, Li F, Han L, You C, Wang B. Segment anything in medical images. *Nature Communications* 15:654 (2024).|doi.org/10.1038/s41467-024-44824-z
+TOTALSEG2023|Wasserthal J, Breit HC, Meyer MT, et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. *Radiology: Artificial Intelligence* 5(5):e230024 (2023).|doi.org/10.1148/ryai.230024
+PYDICOM|pydicom contributors. pydicom documentation: reading, modifying and writing DICOM files|pydicom.github.io/pydicom/stable/

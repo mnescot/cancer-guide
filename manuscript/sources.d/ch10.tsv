@@ -1,0 +1,6 @@
+MOFA2018|Argelaguet R, Velten B, Arnol D, et al. Multi-Omics Factor Analysis—a framework for unsupervised integration of multi-omics data sets. Molecular Systems Biology 14(6):e8124 (2018).|doi.org/10.15252/msb.20178124
+COMBAT2007|Johnson WE, Li C, Rabinovic A. Adjusting batch effects in microarray expression data using empirical Bayes methods. Biostatistics 8(1):118–127 (2007).|doi.org/10.1093/biostatistics/kxj037
+LEEK2010|Leek JT, Scharpf RB, Bravo HC, et al. Tackling the widespread and critical impact of batch effects in high-throughput data. Nature Reviews Genetics 11(10):733–739 (2010).|doi.org/10.1038/nrg2825
+NYGAARD2016|Nygaard V, Rødland EA, Hovig E. Methods that remove batch effects while retaining group differences may lead to exaggerated confidence in downstream analyses. Biostatistics 17(1):29–39 (2016).|doi.org/10.1093/biostatistics/kxv027
+MERTINS2016|Mertins P, Mani DR, Ruggles KV, et al. Proteogenomics connects somatic mutations to signalling in breast cancer. Nature 534:55–62 (2016).|doi.org/10.1038/nature18003
+ZHANG2014|Zhang B, Wang J, Wang X, et al. Proteogenomic characterization of human colon and rectal cancer. Nature 513:382–387 (2014).|doi.org/10.1038/nature13438

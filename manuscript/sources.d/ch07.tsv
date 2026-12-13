@@ -1,0 +1,9 @@
+KM1958|Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. *J Am Stat Assoc* 53(282):457–481 (1958).|doi.org/10.1080/01621459.1958.10501452
+COX1972|Cox DR. Regression models and life-tables. *J R Stat Soc Series B* 34(2):187–220 (1972).|doi.org/10.1111/j.2517-6161.1972.tb00899.x
+FINEGRAY|Fine JP, Gray RJ. A proportional hazards model for the subdistribution of a competing risk. *J Am Stat Assoc* 94(446):496–509 (1999).|doi.org/10.1080/01621459.1999.10474144
+HARRELL1996|Harrell FE, Lee KL, Mark DB. Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors. *Stat Med* 15(4):361–387 (1996).|pubmed.ncbi.nlm.nih.gov/8668867/
+GRAF1999|Graf E, Schmoor C, Sauerbrei W, Schumacher M. Assessment and comparison of prognostic classification schemes for survival data. *Stat Med* 18(17–18):2529–2545 (1999).|pubmed.ncbi.nlm.nih.gov/10474158/
+ANDERSON1983|Anderson JR, Cain KC, Gelber RD. Analysis of survival by tumor response. *J Clin Oncol* 1(11):710–719 (1983).|doi.org/10.1200/JCO.1983.1.11.710
+SUISSA2008|Suissa S. Immortal time bias in pharmaco-epidemiology. *Am J Epidemiol* 167(4):492–499 (2008).|doi.org/10.1093/aje/kwm324
+RSF2008|Ishwaran H, Kogalur UB, Blackstone EH, Lauer MS. Random survival forests. *Ann Appl Stat* 2(3):841–860 (2008).|doi.org/10.1214/08-AOAS169
+DEEPSURV|Katzman JL, Shaham U, Cloninger A, Bates J, Jiang T, Kluger Y. DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network. *BMC Med Res Methodol* 18:24 (2018).|doi.org/10.1186/s12874-018-0482-1

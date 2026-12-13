@@ -1,0 +1,9 @@
+CAMPANELLA2019|Campanella G, Hanna MG, Geneslaw L, et al. Clinical-grade computational pathology using weakly supervised deep learning on whole slide images. *Nature Medicine* 25:1301–1309 (2019).|doi.org/10.1038/s41591-019-0508-1
+ILSE2018|Ilse M, Tomczak JM, Welling M. Attention-based deep multiple instance learning. *Proceedings of the 35th International Conference on Machine Learning*, PMLR 80 (2018).|proceedings.mlr.press/v80/ilse18a.html
+MACENKO2009|Macenko M, Niethammer M, Marron JS, et al. A method for normalizing histology slides for quantitative analysis. *IEEE International Symposium on Biomedical Imaging* (2009).|doi.org/10.1109/ISBI.2009.5193250
+DINOV2|Oquab M, Darcet T, Moutakanni T, et al. DINOv2: learning robust visual features without supervision (2023 preprint).|arxiv.org/abs/2304.07193
+VIRCHOW2024|Vorontsov E, Bozkurt A, Casson A, et al. A foundation model for clinical-grade computational pathology and rare cancers detection. *Nature Medicine* 30:2924–2935 (2024).|doi.org/10.1038/s41591-024-03141-0
+GIGAPATH2024|Xu H, Usuyama N, Bagga J, et al. A whole-slide foundation model for digital pathology from real-world data. *Nature* 630:181–188 (2024).|doi.org/10.1038/s41586-024-07441-w
+HOWARD2021|Howard FM, Dolezal J, Kochanny S, et al. The impact of site-specific digital histology signatures on deep learning model accuracy and bias. *Nature Communications* 12:4423 (2021).|doi.org/10.1038/s41467-021-24698-1
+KATHER2019|Kather JN, Pearson AT, Halama N, et al. Deep learning can predict microsatellite instability directly from histology in gastrointestinal cancer. *Nature Medicine* 25:1054–1056 (2019).|doi.org/10.1038/s41591-019-0462-y
+CAMELYON16|Ehteshami Bejnordi B, Veta M, van Diest PJ, et al. Diagnostic assessment of deep learning algorithms for detection of lymph node metastases in women with breast cancer. *JAMA* 318(22):2199–2210 (2017).|doi.org/10.1001/jama.2017.14585

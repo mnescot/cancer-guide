@@ -1,0 +1,10 @@
+DSHIFT|Finlayson SG, Subbaswamy A, Singh K, et al. The clinician and dataset shift in artificial intelligence. *New England Journal of Medicine* 385:283–286 (2021).|doi.org/10.1056/NEJMc2104626
+MLDEBT|Sculley D, Holt G, Golovin D, et al. Hidden technical debt in machine learning systems. *Advances in Neural Information Processing Systems* 28 (2015).|papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+CALDRIFT|Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. *Journal of the American Medical Informatics Association* 24(6):1052–1061 (2017).|doi.org/10.1093/jamia/ocx030
+SEPSIS|Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. *JAMA Internal Medicine* 181(8):1065–1070 (2021).|doi.org/10.1001/jamainternmed.2021.2626
+VICTIM|Lenert MC, Matheny ME, Walsh CG. Prognostic models will be victims of their own success, unless…. *Journal of the American Medical Informatics Association* 26(12):1645–1650 (2019).|doi.org/10.1093/jamia/ocz145
+SPC|Benneyan JC, Lloyd RC, Plsek PE. Statistical process control as a tool for research and healthcare improvement. *Quality and Safety in Health Care* 12(6):458–464 (2003).|doi.org/10.1136/qhc.12.6.458
+STABLE|Subbaswamy A, Saria S. From development to deployment: dataset shift, causality, and shift-stable models in health AI. *Biostatistics* 21(2):345–352 (2020).|doi.org/10.1093/biostatistics/kxz041
+PCCP|FDA. Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions, guidance for industry (2024).|www.fda.gov/regulatory-information/search-fda-guidance-documents
+AIRMF|NIST. Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (2023).|doi.org/10.6028/NIST.AI.100-1
+EUAIACT|European Parliament and Council. Regulation (EU) 2024/1689, Artificial Intelligence Act (2024).|eur-lex.europa.eu/eli/reg/2024/1689/oj

@@ -1,98 +1,60 @@
-"""Render every page and check navigation against the manuscript and local files."""
-from pathlib import Path
-from urllib.parse import urlsplit
-import pymupdf
+"""Check the typeset book: structure, links, fonts and leftover markup."""
 import re
-from evidence import read_evidence
+import sys
+import tomllib
+from pathlib import Path
+
+import pymupdf
 
 root = Path(__file__).resolve().parents[1]
-book = pymupdf.open(root / "AI-for-Cancer-Research-and-Clinical-Care.pdf")
-contents = book.get_toc()
-sources = [r.split("|") for r in (root/"manuscript/sources.tsv").read_text().splitlines()]
-statuses = read_evidence(sources)
-bibliography = {}
-cited = set()
-for page in book:
-    if not contents[page.number][1].startswith("Sources "):
-        continue
-    uris = [a["uri"] for a in page.get_links() if a["kind"] == pymupdf.LINK_URI]
-    for mark, reading in zip(uris[::2], uris[1::2], strict=True):
-        n = len(bibliography)+1
-        key, _, target = sources[n-1]
-        assert mark.endswith("/REFERENCES.md#ref-"+key.lower()), key
-        assert reading == "https://"+target, key
-        assert f"[{n}]\n{statuses[key]}" in page.get_text(), key
-        bibliography[n] = page.number + 1
-assert len(bibliography) == len(sources)
+book = tomllib.loads((root / "manuscript/book.toml").read_text())
+pdf = Path(sys.argv[1]) if len(sys.argv) > 1 else root / (
+    book["title"].replace(" ", "-") + ".pdf")
+doc = pymupdf.open(pdf)
+problems = []
 
-chapters = {int(t[:2]):page for level,t,page in contents
-            if level == 1 and re.match(r"^\d\d   ", t)}
-assert len(contents) == len(book) and set(chapters) == set(range(1, 27))
-assert [p for _,_,p in contents] == list(range(1,len(book)+1))
-lab_links, local, external, targets = set(), 0, 0, set()
-for page in book:
-    text = page.get_text()
-    assert text.strip() and "\ufffd" not in text, page.number
-    assert page.get_pixmap(matrix=pymupdf.Matrix(.5,.5)).width == 252
-    # Compare printed citation numbers to the actual destinations, including lab readings.
-    if page.number+1 < min(bibliography.values()):
-        spans = (s for b in page.get_text("dict", flags=0)["blocks"]
-                 for line in b.get("lines", []) for s in line["spans"])
-        links = page.get_links()
-        for item in spans:
-            match = re.fullmatch(r"\[(\d+)\]", item["text"].strip())
-            if not match or "Mono" in item["font"]:
-                continue
-            number = int(match[1])
-            cited.add(number)
-            hits = {int(a["page"]) + (a["kind"] == pymupdf.LINK_GOTO)
-                    for a in links if "page" in a and a["from"].intersects(item["bbox"])}
-            assert hits == {bibliography[number]}, (page.number+1, number, hits)
-    for span in page.get_texttrace():
-        if "Mono" in span["font"]:
-            assert span["size"] >= 8, (page.number,span["size"])
+chapters = [n for part in book["parts"] for n in part["chapters"]]
+outline = [title for _, title, _ in doc.get_toc()]
+for n in chapters:
+    title = (root / f"manuscript/ch{n:02}.md").read_text().split("\n", 1)[0][2:]
+    if not any(title in entry for entry in outline):
+        problems.append(f"chapter {n} missing from PDF outline: {title}")
+for needed in ["Preface", "Introduction", "Glossary", "References", "Index"]:
+    if not any(needed in entry for entry in outline):
+        problems.append(f"'{needed}' missing from PDF outline")
 
-        assert all(char[1] != 0 for char in span["chars"]), (page.number, span)
-        x0,y0,x1,y1=span["bbox"]
-        assert x0>=0 and y0>=0 and x1<=504.2 and y1<=684, (page.number, span)
-    for a in page.get_links():
-        if a["kind"] == pymupdf.LINK_URI:
-            u=urlsplit(a["uri"])
-            assert u.scheme=="https" and u.hostname, u
-            external+=1
-            if "/blob/main/" in u.path:
-                f = u.path.split("/blob/main/")[1]
-                assert (root/f).is_file()
-                if f.endswith("/lab.ipynb"):
-                    lab_links.add(f)
-                else:
-                    assert f in {"REVIEW.md", "REFERENCES.md"}
-        else:
-            target=int(a["page"])+(a["kind"]==pymupdf.LINK_GOTO)
-            assert 1<=target<=len(book), a
-            if contents[page.number][1].startswith("Contents "):
-                targets.add(target)
-            local+=1
-for n,p in chapters.items():
-    title=(root/f"manuscript/{n:02}.md").read_text().splitlines()[0][2:]
-    assert title in book[p-1].get_text() and p in targets, title
-    assert f"companion/ch{n:02}/lab.ipynb" in lab_links
-assert len(lab_links)==26
-assert cited == set(bibliography), set(bibliography) - cited
-titles = [t for _,t,_ in contents]
-assert all(t in titles for t in ("Preface", "Introduction", "The independent examination",
-                                 "Solutions and assessment criteria"))
-assert titles.count("Problems and solutions") == 26
-assert len([pg for pg in book if pg.get_images()]) == 13
-for n,start in chapters.items():
-    end=chapters.get(n+1, titles.index("A research record that survives a handoff")+1)
-    within=titles[start-1:end-1]
-    assert within.count("Problems and solutions")==1
-    source=(root/f"manuscript/{n:02}.md").read_text()
-    sections=source.split("## In depth")[1].split("### ")[0]
-    headings=re.findall("^## (.*)$",sections,re.M)
-    assert len(headings)>=4 and set(headings).issubset(within), n
-assert "effective sample size is 64" in " ".join(" ".join(p.get_text() for p in book).split())
-print(len(book),"pages rendered,",local,"internal links,",external,"HTTPS links,",
-      len(lab_links),"distinct notebook paths")
-print("Remote URLs were checked for structure only.")
+text = [page.get_text() for page in doc]
+leftovers = [r"\[@\w+", r"\{\{", r"Stub text", r"<!--", r"\$\$", r"\\tag\{",
+             r"\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", r"\?\?"]
+for i, page in enumerate(text, 1):
+    for pattern in leftovers:
+        if re.search(pattern, page):
+            problems.append(f"page {i}: leftover markup matching {pattern}")
+
+unembedded, internal, broken = set(), 0, 0
+for i, page in enumerate(doc):
+    for font in page.get_fonts(full=True):
+        if font[0] and not doc.extract_font(font[0])[3]:
+            unembedded.add(font[3])
+    for link in page.get_links():
+        if link["kind"] in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED):
+            internal += 1
+            if link.get("page", 0) < 0 or link.get("page", 0) >= len(doc):
+                broken += 1
+if unembedded:
+    problems.append(f"fonts not embedded: {sorted(unembedded)}")
+if broken:
+    problems.append(f"{broken} internal links do not resolve")
+if internal < 500:
+    problems.append(f"only {internal} internal links; cross-references lost?")
+blank = [i for i, page in enumerate(doc, 1)
+         if not text[i - 1].strip() and not page.get_images()
+         and not page.get_drawings()]
+if len(blank) > 3:
+    problems.append(f"unexpected blank pages: {blank[:10]}")
+
+print(f"{pdf.name}: {len(doc)} pages, {len(outline)} outline entries, "
+      f"{internal} internal links")
+for p in problems:
+    print("PROBLEM:", p)
+sys.exit(1 if problems else 0)

@@ -1,0 +1,12 @@
+BIOMEDCLIP|Zhang S, Xu Y, Usuyama N, et al. A multimodal biomedical foundation model trained from fifteen million image-text pairs. *NEJM AI* 2(1) (2025).|doi.org/10.1056/AIoa2400640
+CHEXZERO|Tiu E, Talius E, Patel P, et al. Expert-level detection of pathologies from unannotated chest X-ray images via self-supervised learning. *Nature Biomedical Engineering* (2022).|doi.org/10.1038/s41551-022-00936-9
+CONVIRT|Zhang Y, Jiang H, Miura Y, Manning CD, Langlotz CP. Contrastive learning of medical visual representations from paired images and text. Machine Learning for Healthcare (2022).|arxiv.org/abs/2010.00747
+INFONCE|van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding (2018 preprint).|arxiv.org/abs/1807.03748
+LIPKOVA2022|Lipkova J, Chen RJ, Chen B, et al. Artificial intelligence for multimodal data integration in oncology. *Cancer Cell* (2022).|doi.org/10.1016/j.ccell.2022.09.012
+LLAVAMED|Li C, Wong C, Zhang S, et al. LLaVA-Med: training a large language-and-vision assistant for biomedicine in one day. NeurIPS (2023).|arxiv.org/abs/2306.00890
+PATHCHAT|Lu MY, Chen B, Williamson DFK, et al. A multimodal generative AI copilot for human pathology. *Nature* (2024).|doi.org/10.1038/s41586-024-07618-3
+PLIP|Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual-language foundation model for pathology image analysis using medical Twitter. *Nature Medicine* (2023).|doi.org/10.1038/s41591-023-02504-3
+PORPOISE|Chen RJ, Lu MY, Williamson DFK, et al. Pan-cancer integrative histology-genomic analysis via multimodal deep learning. *Cancer Cell* (2022).|doi.org/10.1016/j.ccell.2022.07.004
+SHORTCUT|Geirhos R, Jacobsen J-H, Michaelis C, et al. Shortcut learning in deep neural networks. *Nature Machine Intelligence* (2020).|doi.org/10.1038/s42256-020-00257-z
+SIGLIP|Zhai X, Mustafa B, Kolesnikov A, Beyer L. Sigmoid loss for language image pre-training. ICCV (2023).|arxiv.org/abs/2303.15343
+TITAN|Ding T, Wagner SJ, Song AH, et al. A multimodal whole-slide foundation model for pathology. *Nature Medicine* (2025).|doi.org/10.1038/s41591-025-03982-3

@@ -1,4 +1,3 @@
-X = X + rng.normal(0, 0.01, X.shape)
-assert len(np.unique(X, axis=0)) == len(X)
-print(accuracy(KFold(4, shuffle=True, random_state=3)),
-      accuracy(GroupKFold(4)))
+for capacity in range(1, 5):
+    print(capacity, select(usual, capacity), select(benefit, capacity))
+assert select(usual, 4)[1] == select(benefit, 4)[1]

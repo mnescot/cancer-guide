@@ -1,0 +1,5 @@
+AMBROISE2002|Ambroise C, McLachlan GJ. Selection bias in gene extraction on the basis of microarray gene-expression data. *Proceedings of the National Academy of Sciences* 99(10):6562–6566 (2002).|doi.org/10.1073/pnas.102102699
+ZECH2018|Zech JR, Badgeley MA, Liu M, Costa AB, Titano JJ, Oermann EK. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. *PLoS Medicine* 15(11):e1002683 (2018).|doi.org/10.1371/journal.pmed.1002683
+NUMPY|Harris CR, Millman KJ, van der Walt SJ, et al. Array programming with NumPy. *Nature* 585:357–362 (2020).|doi.org/10.1038/s41586-020-2649-2
+SKLEARN|Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. *Journal of Machine Learning Research* 12:2825–2830 (2011).|jmlr.org/papers/v12/pedregosa11a.html
+CAWLEY2010|Cawley GC, Talbot NLC. On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research* 11:2079–2107 (2010).|jmlr.org/papers/v11/cawley10a.html

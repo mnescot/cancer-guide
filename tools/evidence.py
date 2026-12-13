@@ -5,7 +5,8 @@ import re
 from urllib.parse import urlsplit
 
 root = Path(__file__).resolve().parents[1]
-categories = {"Paper", "Technical", "Author", "Related", "Pending"}
+categories = {"Paper", "Technical", "Author", "Related", "Pending", "Citation", "Web"}
+unlinked = {"Pending", "Citation", "Web"}      # no pinned evidence link
 
 
 def read_evidence(sources):
@@ -21,7 +22,7 @@ def read_evidence(sources):
         assert grade in categories and finding, key
         status[key] = grade
         links = re.findall(r"\[\d+\]\(([^)]+)\)", evidence)
-        assert bool(links) == (grade != "Pending"), key
+        assert bool(links) == (grade not in unlinked), key
         for link in links:
             u = urlsplit(link)
             assert u.scheme == "https" and u.hostname == "github.com", key

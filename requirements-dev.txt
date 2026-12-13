@@ -1,5 +1,4 @@
 -r requirements.txt
-reportlab==4.4.9
 PyMuPDF==1.26.6
 nbformat>=5.10,<6
 nbclient>=0.10,<1

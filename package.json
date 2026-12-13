@@ -1,0 +1,12 @@
+{
+  "name": "cancer-guide-book",
+  "private": true,
+  "description": "Typesetting dependencies for the book PDF (fonts, math rendering, headless Chromium)",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/source-sans-3": "5.3.2",
+    "@fontsource/source-serif-4": "5.3.2",
+    "katex": "0.19.1",
+    "playwright": "1.63.0"
+  }
+}

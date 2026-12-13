@@ -1,13 +1,19 @@
-import numpy as np
+# Expected results of one screening round, and what a referral is worth.
+def screen(n, prevalence, sensitivity=.90, specificity=.95):
+    """Expected true and false positives among n people screened."""
+    tp = n * prevalence * sensitivity
+    fp = n * (1 - prevalence) * (1 - specificity)
+    return tp, fp
 
-# Synthetic panel calls. NaN means unmeasured.
-calls = np.array([[1, np.nan], [0, np.nan], [0, 1], [1, 0]])
-covered = np.isfinite(calls)
-count = covered.sum(axis=0)
-positive = np.nansum(calls, axis=0)
-rate = np.divide(positive, count,
-                 out=np.full(len(count), np.nan),
-                 where=count > 0)
-naive = np.nan_to_num(calls).mean(axis=0)
-print(count, rate, naive)
-assert np.allclose(rate, [.5, .5])
+
+def net(tp, fp, n, t):
+    """Net benefit per person at threshold probability t."""
+    assert 0 < t < 1
+    return (tp - fp * t / (1 - t)) / n
+
+
+n = 10_000
+tp, fp = screen(n, .01)
+# Positive predictive value, then net benefit at a threshold of 10%.
+print(round(tp / (tp + fp), 3), round(net(tp, fp, n, .1), 4))
+assert round(tp + fp) == 585

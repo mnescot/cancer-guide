@@ -1,25 +1,18 @@
 import numpy as np
 
-image = np.array([[1., 0.], [.8, .6], [0., 1.]])
-text = np.array([[.8, .6], [1., 0.], [0., 1.]])
-sim = image @ text.T
+
+def pool(h, scores):
+    if h.ndim != 2 or not h.size or scores.shape != (len(h),):
+        raise ValueError("check bag and scores")
+    if not np.isfinite(scores).all() or not np.isfinite(h).all():
+        raise ValueError("nonfinite tile data")
+    a = np.exp(scores - np.max(scores))
+    a /= a.sum()
+    return a @ h, a
 
 
-def contrast(s, temperature):
-    if not np.isfinite(temperature) or temperature <= 0:
-        raise ValueError("temperature must be positive")
-    if s.ndim != 2 or not len(s) or s.shape[0] != s.shape[1]:
-        raise ValueError("expected a square matrix")
-    if not np.isfinite(s).all():
-        raise ValueError("expected finite similarity")
-    z = s / temperature
-    log_den = np.logaddexp.reduce(z, axis=1)
-    return (log_den - z.diagonal()).mean()
-
-
-def loss(t):
-    return (contrast(sim, t) + contrast(sim.T, t)) / 2
-
-
-print(sim, round(loss(.1), 3))
-assert list(sim.argmax(axis=1)) == [1, 0, 2]
+h = np.array([[1., 0.], [0., 1.]])
+s = np.array([0., 1.])
+z, weights = pool(h, s)
+print(z.round(3), weights.round(3))
+assert np.allclose(pool(h[::-1], s[::-1])[0], z)
