@@ -24,7 +24,7 @@ for needed in ["Preface", "Introduction", "Glossary", "References", "Index"]:
         problems.append(f"'{needed}' missing from PDF outline")
 
 text = [page.get_text() for page in doc]
-leftovers = [r"\[@\w+", r"\{\{", r"Stub text", r"<!--", r"\$\$", r"\\tag\{",
+leftovers = [r"\[@\w+", r"(?<!\$)\{\{", r"Stub text", r"<!--", r"\$\$", r"\\tag\{",
              r"\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]", r"\?\?"]
 for i, page in enumerate(text, 1):
     for pattern in leftovers:

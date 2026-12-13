@@ -76,3 +76,190 @@ AWSLOCK|AWS. Conditional write operations in DynamoDB|docs.aws.amazon.com/amazon
 BOOT|Efron and Tibshirani. An Introduction to the Bootstrap (1993)|doi.org/10.1201/9780429246593
 CIF|Gerds et al. riskRegression source, Brier.competing.risks (CRAN mirror)|github.com/cran/riskRegression/blob/master/R/Brier.competing.risks.R
 FDR|SciPy. false_discovery_control, adjusted p-values and assumptions|docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html
+HALLMARKS2011|Hanahan D, Weinberg RA. Hallmarks of cancer: the next generation. *Cell* 144(5):646–674 (2011).|doi.org/10.1016/j.cell.2011.02.013
+HALLMARKS2022|Hanahan D. Hallmarks of cancer: new dimensions. *Cancer Discovery* 12(1):31–46 (2022).|doi.org/10.1158/2159-8290.CD-21-1059
+WILLROGERS|Feinstein AR, Sosin DM, Wells CK. The Will Rogers phenomenon: stage migration and new diagnostic techniques as a source of misleading statistics for survival in cancer. *New England Journal of Medicine* 312(25):1604–1608 (1985).|doi.org/10.1056/NEJM198506203122504
+RECIST|Eisenhauer EA, Therasse P, Bogaerts J, et al. New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1). *European Journal of Cancer* 45(2):228–247 (2009).|doi.org/10.1016/j.ejca.2008.10.026
+ESL|Hastie T, Tibshirani R, Friedman J. *The Elements of Statistical Learning: Data Mining, Inference, and Prediction*, 2nd ed. Springer (2009).|hastie.su.domains/ElemStatLearn
+STEYERBERG|Steyerberg EW. *Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating*, 2nd ed. Springer (2019).|doi.org/10.1007/978-3-030-16399-0
+GOODFELLOW|Goodfellow I, Bengio Y, Courville A. *Deep Learning*. MIT Press (2016).|www.deeplearningbook.org
+LECUN2015|LeCun Y, Bengio Y, Hinton G. Deep learning. *Nature* 521(7553):436–444 (2015).|doi.org/10.1038/nature14539
+OBERMEYER|Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. *Science* 366(6464):447–453 (2019).|doi.org/10.1126/science.aax2342
+MOOR|Moor M, Banerjee O, Abad ZSH, et al. Foundation models for generalist medical artificial intelligence. *Nature* 616(7956):259–265 (2023).|doi.org/10.1038/s41586-023-05881-4
+HERNAN2019|Hernán MA, Hsu J, Healy B. A second chance to get causal inference right: a classification of data science tasks. *Chance* 32(1):42–49 (2019).|doi.org/10.1080/09332480.2019.1579578
+AGNIEL2018|Agniel D, Kohane IS, Weber GM. Biases in electronic health record data due to processes within the healthcare system: retrospective observational study. *BMJ* 361:k1479 (2018).|doi.org/10.1136/bmj.k1479
+OSTERMAN2020|Osterman TJ, Terry M, Miller RS. Improving cancer data interoperability: the promise of the Minimal Common Oncology Data Elements (mCODE) initiative. *JCO Clinical Cancer Informatics* 4:993–1001 (2020).|doi.org/10.1200/CCI.20.00059
+LEAKAGE|Kapoor S, Narayanan A. Leakage and the reproducibility crisis in machine-learning-based science. *Patterns* 4(9):100804 (2023).|doi.org/10.1016/j.patter.2023.100804
+AMBROISE2002|Ambroise C, McLachlan GJ. Selection bias in gene extraction on the basis of microarray gene-expression data. *Proceedings of the National Academy of Sciences* 99(10):6562–6566 (2002).|doi.org/10.1073/pnas.102102699
+ZECH2018|Zech JR, Badgeley MA, Liu M, Costa AB, Titano JJ, Oermann EK. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. *PLoS Medicine* 15(11):e1002683 (2018).|doi.org/10.1371/journal.pmed.1002683
+NUMPY|Harris CR, Millman KJ, van der Walt SJ, et al. Array programming with NumPy. *Nature* 585:357–362 (2020).|doi.org/10.1038/s41586-020-2649-2
+SKLEARN|Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. *Journal of Machine Learning Research* 12:2825–2830 (2011).|jmlr.org/papers/v12/pedregosa11a.html
+CAWLEY2010|Cawley GC, Talbot NLC. On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research* 11:2079–2107 (2010).|jmlr.org/papers/v11/cawley10a.html
+NLST|National Lung Screening Trial Research Team (Aberle DR, et al.). Reduced lung-cancer mortality with low-dose computed tomographic screening. *N Engl J Med* 365(5):395–409 (2011).|doi.org/10.1056/NEJMoa1102873
+WELCH2010|Welch HG, Black WC. Overdiagnosis in cancer. *J Natl Cancer Inst* 102(9):605–613 (2010).|doi.org/10.1093/jnci/djq099
+BEGG1983|Begg CB, Greenes RA. Assessment of diagnostic tests when disease verification is subject to selection bias. *Biometrics* 39(1):207–215 (1983).|pubmed.ncbi.nlm.nih.gov/6871349/
+VICKERS2019|Vickers AJ, van Calster B, Steyerberg EW. A simple, step-by-step guide to interpreting decision curve analysis. *Diagn Progn Res* 3:18 (2019).|doi.org/10.1186/s41512-019-0064-7
+MCKINNEY2020|McKinney SM, Sieniek M, Godbole V, et al. International evaluation of an AI system for breast cancer screening. *Nature* 577:89–94 (2020).|doi.org/10.1038/s41586-019-1799-6
+MASAI2023|Lång K, Josefsson V, Larsson AM, et al. Artificial intelligence-supported screen reading versus standard double reading in the Mammography Screening with Artificial Intelligence trial (MASAI): a clinical safety analysis. *Lancet Oncol* 24(8):936–944 (2023).|doi.org/10.1016/S1470-2045(23)00298-X
+MASAI2026|Gommers J, Hernström V, Josefsson V, et al. Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study. *Lancet* 407(10527):505–514 (2026).|doi.org/10.1016/S0140-6736(25)02464-X
+PATHFINDER|Schrag D, Beer TM, McDonnell CH, et al. Blood-based tests for multicancer early detection (PATHFINDER): a prospective cohort study. *Lancet* 402(10409):1251–1260 (2023).|doi.org/10.1016/S0140-6736(23)01700-2
+KM1958|Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. *J Am Stat Assoc* 53(282):457–481 (1958).|doi.org/10.1080/01621459.1958.10501452
+COX1972|Cox DR. Regression models and life-tables. *J R Stat Soc Series B* 34(2):187–220 (1972).|doi.org/10.1111/j.2517-6161.1972.tb00899.x
+FINEGRAY|Fine JP, Gray RJ. A proportional hazards model for the subdistribution of a competing risk. *J Am Stat Assoc* 94(446):496–509 (1999).|doi.org/10.1080/01621459.1999.10474144
+HARRELL1996|Harrell FE, Lee KL, Mark DB. Multivariable prognostic models: issues in developing models, evaluating assumptions and adequacy, and measuring and reducing errors. *Stat Med* 15(4):361–387 (1996).|pubmed.ncbi.nlm.nih.gov/8668867/
+GRAF1999|Graf E, Schmoor C, Sauerbrei W, Schumacher M. Assessment and comparison of prognostic classification schemes for survival data. *Stat Med* 18(17–18):2529–2545 (1999).|pubmed.ncbi.nlm.nih.gov/10474158/
+ANDERSON1983|Anderson JR, Cain KC, Gelber RD. Analysis of survival by tumor response. *J Clin Oncol* 1(11):710–719 (1983).|doi.org/10.1200/JCO.1983.1.11.710
+SUISSA2008|Suissa S. Immortal time bias in pharmaco-epidemiology. *Am J Epidemiol* 167(4):492–499 (2008).|doi.org/10.1093/aje/kwm324
+RSF2008|Ishwaran H, Kogalur UB, Blackstone EH, Lauer MS. Random survival forests. *Ann Appl Stat* 2(3):841–860 (2008).|doi.org/10.1214/08-AOAS169
+DEEPSURV|Katzman JL, Shaham U, Cloninger A, Bates J, Jiang T, Kluger Y. DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network. *BMC Med Res Methodol* 18:24 (2018).|doi.org/10.1186/s12874-018-0482-1
+ACMG2015|Richards S, Aziz N, Bale S, et al. Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology. *Genetics in Medicine* 17(5):405–424 (2015).|doi.org/10.1038/gim.2015.30
+ONCOGENICITY|Horak P, Griffith M, Danos AM, et al. Standards for the classification of pathogenicity of somatic variants in cancer (oncogenicity): joint recommendations of ClinGen, CGC and VICC. *Genetics in Medicine* 24(5):986–998 (2022).|doi.org/10.1016/j.gim.2022.01.001
+SIG2013|Alexandrov LB, Nik-Zainal S, Wedge DC, et al. Signatures of mutational processes in human cancer. *Nature* 500:415–421 (2013).|doi.org/10.1038/nature12477
+SIG2020|Alexandrov LB, Kim J, Haradhvala NJ, et al. The repertoire of mutational signatures in human cancer. *Nature* 578:94–101 (2020).|doi.org/10.1038/s41586-020-1943-3
+GNOMAD|Karczewski KJ, Francioli LC, Tiao G, et al. The mutational constraint spectrum quantified from variation in 141,456 humans. *Nature* 581:434–443 (2020).|doi.org/10.1038/s41586-020-2308-7
+COSMIC2019|Tate JG, Bamford S, Jubb HC, et al. COSMIC: the Catalogue Of Somatic Mutations In Cancer. *Nucleic Acids Research* 47(D1):D941–D947 (2019).|doi.org/10.1093/nar/gky1015
+VCF2011|Danecek P, Auton A, Abecasis G, et al. The variant call format and VCFtools. *Bioinformatics* 27(15):2156–2158 (2011).|doi.org/10.1093/bioinformatics/btr330
+SAM2009|Li H, Handsaker B, Wysoker A, et al. The Sequence Alignment/Map format and SAMtools. *Bioinformatics* 25(16):2078–2079 (2009).|doi.org/10.1093/bioinformatics/btp352
+DEEPVARIANT|Poplin R, Chang PC, Alexander D, et al. A universal SNP and small-indel variant caller using deep neural networks. *Nature Biotechnology* 36:983–987 (2018).|doi.org/10.1038/nbt.4235
+IMPACT2017|Zehir A, Benayed R, Shah RH, et al. Mutational landscape of metastatic cancer revealed from prospective clinical sequencing of 10,000 patients. *Nature Medicine* 23:703–713 (2017).|doi.org/10.1038/nm.4333
+CHIP2019|Razavi P, Li BT, Brown DN, et al. High-intensity sequencing reveals the sources of plasma circulating cell-free DNA variants. *Nature Medicine* 25:1928–1937 (2019).|doi.org/10.1038/s41591-019-0652-7
+AMISSENSE|Cheng J, Novati G, Pan J, et al. Accurate proteome-wide missense variant effect prediction with AlphaMissense. *Science* 381:eadg7492 (2023).|doi.org/10.1126/science.adg7492
+LUECKEN2019|Luecken MD, Theis FJ. Current best practices in single-cell RNA-seq analysis: a tutorial. *Molecular Systems Biology* 15(6):e8746 (2019).|doi.org/10.15252/msb.20188746
+HEUMOS2023|Heumos L, Schaar AC, Lance C, et al. Best practices for single-cell analysis across modalities. *Nature Reviews Genetics* 24(8):550–572 (2023).|doi.org/10.1038/s41576-023-00586-w
+LEIDEN2019|Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. *Scientific Reports* 9:5233 (2019).|doi.org/10.1038/s41598-019-41695-z
+UMAP2018|McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018 preprint).|arxiv.org/abs/1802.03426
+CHARI2023|Chari T, Pachter L. The specious art of single-cell genomics. *PLoS Computational Biology* 19(8):e1011288 (2023).|doi.org/10.1371/journal.pcbi.1011288
+BH1995|Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B* 57(1):289–300 (1995).|doi.org/10.1111/j.2517-6161.1995.tb02031.x
+GENEFORMER|Theodoris CV, Xiao L, Chopra A, et al. Transfer learning enables predictions in network biology. *Nature* 618:616–624 (2023).|doi.org/10.1038/s41586-023-06139-9
+KEDZIERSKA2025|Kedzierska KZ, Crawford L, Amini AP, Lu AX. Zero-shot evaluation reveals limitations of single-cell foundation models. *Genome Biology* 26:101 (2025).|doi.org/10.1186/s13059-025-03574-x
+MOFA2018|Argelaguet R, Velten B, Arnol D, et al. Multi-Omics Factor Analysis—a framework for unsupervised integration of multi-omics data sets. *Molecular Systems Biology* 14(6):e8124 (2018).|doi.org/10.15252/msb.20178124
+COMBAT2007|Johnson WE, Li C, Rabinovic A. Adjusting batch effects in microarray expression data using empirical Bayes methods. *Biostatistics* 8(1):118–127 (2007).|doi.org/10.1093/biostatistics/kxj037
+LEEK2010|Leek JT, Scharpf RB, Bravo HC, et al. Tackling the widespread and critical impact of batch effects in high-throughput data. *Nature Reviews Genetics* 11(10):733–739 (2010).|doi.org/10.1038/nrg2825
+NYGAARD2016|Nygaard V, Rødland EA, Hovig E. Methods that remove batch effects while retaining group differences may lead to exaggerated confidence in downstream analyses. *Biostatistics* 17(1):29–39 (2016).|doi.org/10.1093/biostatistics/kxv027
+MERTINS2016|Mertins P, Mani DR, Ruggles KV, et al. Proteogenomics connects somatic mutations to signalling in breast cancer. *Nature* 534:55–62 (2016).|doi.org/10.1038/nature18003
+ZHANG2014|Zhang B, Wang J, Wang X, et al. Proteogenomic characterization of human colon and rectal cancer. *Nature* 513:382–387 (2014).|doi.org/10.1038/nature13438
+RONNEBERGER2015|Ronneberger O, Fischer P, Brox T. U-Net: convolutional networks for biomedical image segmentation. *MICCAI 2015* (2015).|arxiv.org/abs/1505.04597
+METRICSRELOADED|Maier-Hein L, Reinke A, Godau P, et al. Metrics reloaded: recommendations for image analysis validation. *Nature Methods* 21:195–212 (2024).|doi.org/10.1038/s41592-023-02151-z
+IBSI2020|Zwanenburg A, Vallières M, Abdalah MA, et al. The Image Biomarker Standardization Initiative: standardized quantitative radiomics for high-throughput image-based phenotyping. *Radiology* 295(2):328–338 (2020).|doi.org/10.1148/radiol.2020191145
+SAM2023|Kirillov A, Mintun E, Ravi N, et al. Segment Anything (2023 preprint).|arxiv.org/abs/2304.02643
+MEDSAM2024|Ma J, He Y, Li F, Han L, You C, Wang B. Segment anything in medical images. *Nature Communications* 15:654 (2024).|doi.org/10.1038/s41467-024-44824-z
+TOTALSEG2023|Wasserthal J, Breit HC, Meyer MT, et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. *Radiology: Artificial Intelligence* 5(5):e230024 (2023).|doi.org/10.1148/ryai.230024
+PYDICOM|pydicom contributors. pydicom documentation: reading, modifying and writing DICOM files|pydicom.github.io/pydicom/stable/
+CAMPANELLA2019|Campanella G, Hanna MG, Geneslaw L, et al. Clinical-grade computational pathology using weakly supervised deep learning on whole slide images. *Nature Medicine* 25:1301–1309 (2019).|doi.org/10.1038/s41591-019-0508-1
+ILSE2018|Ilse M, Tomczak JM, Welling M. Attention-based deep multiple instance learning. *Proceedings of the 35th International Conference on Machine Learning*, PMLR 80 (2018).|proceedings.mlr.press/v80/ilse18a.html
+MACENKO2009|Macenko M, Niethammer M, Marron JS, et al. A method for normalizing histology slides for quantitative analysis. *IEEE International Symposium on Biomedical Imaging* (2009).|doi.org/10.1109/ISBI.2009.5193250
+DINOV2|Oquab M, Darcet T, Moutakanni T, et al. DINOv2: learning robust visual features without supervision (2023 preprint).|arxiv.org/abs/2304.07193
+VIRCHOW2024|Vorontsov E, Bozkurt A, Casson A, et al. A foundation model for clinical-grade computational pathology and rare cancers detection. *Nature Medicine* 30:2924–2935 (2024).|doi.org/10.1038/s41591-024-03141-0
+GIGAPATH2024|Xu H, Usuyama N, Bagga J, et al. A whole-slide foundation model for digital pathology from real-world data. *Nature* 630:181–188 (2024).|doi.org/10.1038/s41586-024-07441-w
+HOWARD2021|Howard FM, Dolezal J, Kochanny S, et al. The impact of site-specific digital histology signatures on deep learning model accuracy and bias. *Nature Communications* 12:4423 (2021).|doi.org/10.1038/s41467-021-24698-1
+KATHER2019|Kather JN, Pearson AT, Halama N, et al. Deep learning can predict microsatellite instability directly from histology in gastrointestinal cancer. *Nature Medicine* 25:1054–1056 (2019).|doi.org/10.1038/s41591-019-0462-y
+CAMELYON16|Ehteshami Bejnordi B, Veta M, van Diest PJ, et al. Diagnostic assessment of deep learning algorithms for detection of lymph node metastases in women with breast cancer. *JAMA* 318(22):2199–2210 (2017).|doi.org/10.1001/jama.2017.14585
+BERT|Devlin J, Chang M-W, Lee K, Toutanova K. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL-HLT (2019).|arxiv.org/abs/1810.04805
+BM25|Robertson S, Zaragoza H. The Probabilistic Relevance Framework: BM25 and Beyond. *Foundations and Trends in Information Retrieval* 3(4):333–389 (2009).|doi.org/10.1561/1500000019
+COHEN1960|Cohen J. A coefficient of agreement for nominal scales. *Educational and Psychological Measurement* 20(1):37–46 (1960).|doi.org/10.1177/001316446002000104
+DPR|Karpukhin V, Oğuz B, Min S, et al. Dense Passage Retrieval for Open-Domain Question Answering. EMNLP (2020).|arxiv.org/abs/2004.04906
+INJECT|Greshake K, Abdelnabi S, Mishra S, et al. Not what you've signed up for: compromising real-world LLM-integrated applications with indirect prompt injection (2023 preprint).|arxiv.org/abs/2302.12173
+KEHL2019|Kehl KL, Elmarakeby H, Nishino M, et al. Assessment of deep natural language processing in ascertaining oncologic outcomes from radiology reports. *JAMA Oncology* (2019).|doi.org/10.1001/jamaoncol.2019.1800
+NEGEX|Chapman WW, Bridewell W, Hanbury P, Cooper GF, Buchanan BG. A simple algorithm for identifying negated findings and diseases in discharge summaries. *Journal of Biomedical Informatics* (2001).|doi.org/10.1006/jbin.2001.1029
+SUMM|Van Veen D, Van Uden C, Blankemeier L, et al. Adapted large language models can outperform medical experts in clinical text summarization. *Nature Medicine* (2024).|doi.org/10.1038/s41591-024-02855-5
+TRIPODLLM|Gallifant J, Afshar M, Ameen S, et al. The TRIPOD-LLM reporting guideline for studies using large language models. *Nature Medicine* (2025).|doi.org/10.1038/s41591-024-03425-5
+BIOMEDCLIP|Zhang S, Xu Y, Usuyama N, et al. A multimodal biomedical foundation model trained from fifteen million image-text pairs. *NEJM AI* 2(1) (2025).|doi.org/10.1056/AIoa2400640
+CHEXZERO|Tiu E, Talius E, Patel P, et al. Expert-level detection of pathologies from unannotated chest X-ray images via self-supervised learning. *Nature Biomedical Engineering* (2022).|doi.org/10.1038/s41551-022-00936-9
+CONVIRT|Zhang Y, Jiang H, Miura Y, Manning CD, Langlotz CP. Contrastive learning of medical visual representations from paired images and text. Machine Learning for Healthcare (2022).|arxiv.org/abs/2010.00747
+INFONCE|van den Oord A, Li Y, Vinyals O. Representation learning with contrastive predictive coding (2018 preprint).|arxiv.org/abs/1807.03748
+LIPKOVA2022|Lipkova J, Chen RJ, Chen B, et al. Artificial intelligence for multimodal data integration in oncology. *Cancer Cell* (2022).|doi.org/10.1016/j.ccell.2022.09.012
+LLAVAMED|Li C, Wong C, Zhang S, et al. LLaVA-Med: training a large language-and-vision assistant for biomedicine in one day. NeurIPS (2023).|arxiv.org/abs/2306.00890
+PATHCHAT|Lu MY, Chen B, Williamson DFK, et al. A multimodal generative AI copilot for human pathology. *Nature* (2024).|doi.org/10.1038/s41586-024-07618-3
+PLIP|Huang Z, Bianchi F, Yuksekgonul M, Montine TJ, Zou J. A visual-language foundation model for pathology image analysis using medical Twitter. *Nature Medicine* (2023).|doi.org/10.1038/s41591-023-02504-3
+PORPOISE|Chen RJ, Lu MY, Williamson DFK, et al. Pan-cancer integrative histology-genomic analysis via multimodal deep learning. *Cancer Cell* (2022).|doi.org/10.1016/j.ccell.2022.07.004
+SHORTCUT|Geirhos R, Jacobsen J-H, Michaelis C, et al. Shortcut learning in deep neural networks. *Nature Machine Intelligence* (2020).|doi.org/10.1038/s42256-020-00257-z
+SIGLIP|Zhai X, Mustafa B, Kolesnikov A, Beyer L. Sigmoid loss for language image pre-training. ICCV (2023).|arxiv.org/abs/2303.15343
+TITAN|Ding T, Wagner SJ, Song AH, et al. A multimodal whole-slide foundation model for pathology. *Nature Medicine* (2025).|doi.org/10.1038/s41591-025-03982-3
+ECFP|Rogers D, Hahn M. Extended-connectivity fingerprints. J Chem Inf Model (2010).|doi.org/10.1021/ci100050t
+CHEMPROP|Yang K et al. Analyzing learned molecular representations for property prediction. J Chem Inf Model (2019).|doi.org/10.1021/acs.jcim.9b00237
+SHERIDAN|Sheridan RP. Time-split cross-validation as a method for estimating the goodness of prospective prediction. J Chem Inf Model (2013).|doi.org/10.1021/ci400084k
+MURCKO|Bemis GW, Murcko MA. The properties of known drugs. 1. Molecular frameworks. J Med Chem (1996).|doi.org/10.1021/jm9602928
+TRUCHON|Truchon JF, Bayly CI. Evaluating virtual screening methods: good and bad metrics for the early recognition problem. J Chem Inf Model (2007).|doi.org/10.1021/ci600426e
+AF2|Jumper J et al. Highly accurate protein structure prediction with AlphaFold. Nature (2021).|doi.org/10.1038/s41586-021-03819-2
+NELSON|Nelson MR et al. The support of human genetic evidence for approved drug indications. Nat Genet (2015).|doi.org/10.1038/ng.3314
+DEPMAP|Tsherniak A et al. Defining a cancer dependency map. Cell (2017).|doi.org/10.1016/j.cell.2017.06.010
+LIPINSKI|Lipinski CA et al. Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. Adv Drug Deliv Rev (2001).|doi.org/10.1016/s0169-409x(00)00129-0
+WONG|Wong CH, Siah KW, Lo AW. Estimation of clinical trial success rates and related parameters. Biostatistics (2019).|doi.org/10.1093/biostatistics/kxx069
+OQUIGLEY|O'Quigley J, Pepe M, Fisher L. Continual reassessment method: a practical design for phase 1 clinical trials in cancer. Biometrics (1990).|pubmed.ncbi.nlm.nih.gov/2350571/
+STORER|Storer BE. Design and analysis of phase I clinical trials. Biometrics (1989).|pubmed.ncbi.nlm.nih.gov/2790129/
+ROTHMAN|Rothman KJ, Lanes S, Sacks ST. The reporting odds ratio and its advantages over the proportional reporting ratio. Pharmacoepidemiol Drug Saf (2004).|doi.org/10.1002/pds.1001
+EVANS|Evans SJ, Waller PC, Davis S. Use of proportional reporting ratios (PRRs) for signal generation from spontaneous adverse drug reaction reports. Pharmacoepidemiol Drug Saf (2001).|doi.org/10.1002/pds.677
+BATE|Bate A et al. A Bayesian neural network method for adverse drug reaction signal generation. Eur J Clin Pharmacol (1998).|doi.org/10.1007/s002280050466
+ONCOKB2017|Chakravarty D, et al. OncoKB: a precision oncology knowledge base. *JCO Precision Oncology* 1 (2017).|doi.org/10.1200/PO.17.00011
+ESCAT|Mateo J, et al. A framework to rank genomic alterations as targets for cancer precision medicine: the ESMO Scale for Clinical Actionability of molecular Targets (ESCAT). *Annals of Oncology* 29(9):1895–1902 (2018).|doi.org/10.1093/annonc/mdy263
+BATES2003|Bates DW, et al. Ten commandments for effective clinical decision support: making the practice of evidence-based medicine a reality. *Journal of the American Medical Informatics Association* 10(6):523–530 (2003).|doi.org/10.1197/jamia.M1370
+GODDARD2012|Goddard K, Roudsari A, Wyatt JC. Automation bias: a systematic review of frequency, effect mediators, and mitigators. *Journal of the American Medical Informatics Association* 19(1):121–127 (2012).|doi.org/10.1136/amiajnl-2011-000089
+TG132|Brock KK, et al. Use of image registration and fusion algorithms and techniques in radiotherapy: report of the AAPM Radiation Therapy Committee Task Group No. 132. *Medical Physics* 44(7):e43–e76 (2017).|doi.org/10.1002/mp.12256
+NIKOLOV2021|Nikolov S, et al. Clinically applicable segmentation of head and neck anatomy for radiotherapy: deep learning algorithm development and validation study. *Journal of Medical Internet Research* 23(7):e26151 (2021).|doi.org/10.2196/26151
+SDS2017|Maier-Hein L, et al. Surgical data science for next-generation interventions. *Nature Biomedical Engineering* 1:691–696 (2017).|doi.org/10.1038/s41551-017-0132-7
+ENDONET|Twinanda AP, et al. EndoNet: a deep architecture for recognition tasks on laparoscopic videos. *IEEE Transactions on Medical Imaging* 36(1):86–97 (2017).|doi.org/10.1109/TMI.2016.2593957
+PUTTER2007|Putter H, Fiocco M, Geskus RB. Tutorial in biostatistics: competing risks and multi-state models. *Statistics in Medicine* 26(11):2389–2430 (2007).|doi.org/10.1002/sim.2712
+WONG2021|Wong A, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. *JAMA Internal Medicine* 181(8):1065–1070 (2021).|doi.org/10.1001/jamainternmed.2021.2626
+FLOWSOM|Van Gassen S, et al. FlowSOM: using self-organizing maps for visualization and interpretation of cytometry data. *Cytometry Part A* 87(7):636–645 (2015).|doi.org/10.1002/cyto.a.22625
+SUISSA|Suissa S. Immortal time bias in pharmaco-epidemiology. Am J Epidemiol (2008).|doi.org/10.1093/aje/kwm324
+AUSTIN|Austin PC, Stuart EA. Moving towards best practice when using inverse probability of treatment weighting (IPTW) to estimate causal treatment effects in observational studies. Stat Med (2015).|doi.org/10.1002/sim.6607
+LIU|Liu R et al. Evaluating eligibility criteria of oncology trials using real-world data and AI. Nature (2021).|doi.org/10.1038/s41586-021-03430-5
+WANG|Wang SV et al. Emulation of randomized clinical trials with nonrandomized database analyses: results of 32 clinical trials. JAMA (2023).|doi.org/10.1001/jama.2023.4221
+UNGER|Unger JM et al. Systematic review and meta-analysis of the magnitude of structural, clinical, and physician and patient barriers to cancer clinical trial participation. J Natl Cancer Inst (2019).|doi.org/10.1093/jnci/djy221
+BASCH2016|Basch E, Deal AM, Kris MG, et al. Symptom monitoring with patient-reported outcomes during routine cancer treatment: a randomized controlled trial. *Journal of Clinical Oncology* 34(6):557–565 (2016).|doi.org/10.1200/JCO.2015.63.0830
+BASCH2017|Basch E, Deal AM, Dueck AC, et al. Overall survival results of a trial assessing patient-reported outcomes for symptom monitoring during routine cancer treatment. *JAMA* 318(2):197–198 (2017).|doi.org/10.1001/jama.2017.7156
+PROCTCAE2014|Basch E, Reeve BB, Mitchell SA, et al. Development of the National Cancer Institute's patient-reported outcomes version of the Common Terminology Criteria for Adverse Events (PRO-CTCAE). *Journal of the National Cancer Institute* 106(9):dju244 (2014).|doi.org/10.1093/jnci/dju244
+PROMIS2010|Cella D, Riley W, Stone A, et al. The Patient-Reported Outcomes Measurement Information System (PROMIS) developed and tested its first wave of adult self-reported health outcome item banks: 2005–2008. *Journal of Clinical Epidemiology* 63(11):1179–1194 (2010).|doi.org/10.1016/j.jclinepi.2010.04.011
+RUBIN1976|Rubin DB. Inference and missing data. *Biometrika* 63(3):581–592 (1976).|doi.org/10.1093/biomet/63.3.581
+TEMEL2010|Temel JS, Greer JA, Muzikansky A, et al. Early palliative care for patients with metastatic non-small-cell lung cancer. *New England Journal of Medicine* 363(8):733–742 (2010).|doi.org/10.1056/NEJMoa1000678
+ZAFAR2013|Zafar SY, Peppercorn JM, Schrag D, et al. The financial toxicity of cancer treatment: a pilot study assessing out-of-pocket expenses and the insured cancer patient's experience. *The Oncologist* 18(4):381–390 (2013).|doi.org/10.1634/theoncologist.2012-0279
+SPIRITPRO|Calvert M, Kyte D, Mercieca-Bebber R, et al. Guidelines for inclusion of patient-reported outcomes in clinical trial protocols: the SPIRIT-PRO extension. *JAMA* 319(5):483–494 (2018).|doi.org/10.1001/jama.2017.21903
+CLEVELAND1984|Cleveland WS, McGill R. Graphical perception: theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association* 79(387):531–554 (1984).|doi.org/10.1080/01621459.1984.10478080
+BROWN2001|Brown LD, Cai TT, DasGupta A. Interval estimation for a binomial proportion. *Statistical Science* 16(2):101–133 (2001).|doi.org/10.1214/ss/1009213286
+WONG2011|Wong B. Points of view: Color blindness. *Nature Methods* 8(6):441 (2011).|doi.org/10.1038/nmeth.1618
+KMUNICATE|Morris TP, Jarvis CI, Cragg W, et al. Proposals on Kaplan–Meier plots in medical research and a survey of stakeholder views: KMunicate. *BMJ Open* 9(9):e030215 (2019).|doi.org/10.1136/bmjopen-2019-030215
+CBIOPORTAL|Cerami E, Gao J, Dogrusoz U, et al. The cBio cancer genomics portal: an open platform for exploring multidimensional cancer genomics data. *Cancer Discovery* 2(5):401–404 (2012).|doi.org/10.1158/2159-8290.CD-12-0095
+GRADCAM|Selvaraju RR, Cogswell M, Das A, et al. Grad-CAM: visual explanations from deep networks via gradient-based localization. *Proceedings of the IEEE International Conference on Computer Vision* 618–626 (2017).|doi.org/10.1109/ICCV.2017.74
+ADEBAYO2018|Adebayo J, Gilmer J, Muelly M, et al. Sanity checks for saliency maps. *Advances in Neural Information Processing Systems* 31 (2018).|arxiv.org/abs/1810.03292
+NISTCLOUD|Mell P, Grance T. The NIST Definition of Cloud Computing. NIST Special Publication 800-145 (2011).|doi.org/10.6028/NIST.SP.800-145
+AWSSRM|AWS. Shared responsibility model|aws.amazon.com/compliance/shared-responsibility-model/
+HHSCLOUD|HHS. Guidance on HIPAA and cloud computing|www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html
+AWSHIPAA|AWS. HIPAA eligible services reference|aws.amazon.com/compliance/hipaa-eligible-services-reference/
+DDIA|Kleppmann M. *Designing Data-Intensive Applications*. O'Reilly Media (2017).|dataintensive.net
+AZRBAC|Microsoft. What is Azure role-based access control (Azure RBAC)?|learn.microsoft.com/en-us/azure/role-based-access-control/overview
+AZMI|Microsoft. Managed identities for Azure resources|learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+AZADLS|Microsoft. Access control model in Azure Data Lake Storage|learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-access-control-model
+AZMLEP|Microsoft. Endpoints for inference in production (Azure Machine Learning)|learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints
+SLSA|OpenSSF. Supply-chain Levels for Software Artifacts (SLSA) specification|slsa.dev
+GCPIAM|Google Cloud. IAM overview|cloud.google.com/iam/docs/overview
+BQPART|Google Cloud. Introduction to partitioned tables (BigQuery)|cloud.google.com/bigquery/docs/partitioned-tables
+BQPARAM|Google Cloud. Running parameterized queries (BigQuery)|cloud.google.com/bigquery/docs/parameterized-queries
+GCSGEN|Google Cloud. Request preconditions (Cloud Storage)|cloud.google.com/storage/docs/request-preconditions
+VPCSC|Google Cloud. Overview of VPC Service Controls|cloud.google.com/vpc-service-controls/docs/overview
+KANON|Sweeney L. k-anonymity: a model for protecting privacy. *International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems* 10(5):557–570 (2002).|doi.org/10.1142/S0218488502001648
+GYMREK|Gymrek M, McGuire AL, Golan D, Halperin E, Erlich Y. Identifying personal genomes by surname inference. *Science* 339(6117):321–324 (2013).|doi.org/10.1126/science.1229566
+HOMER|Homer N, Szelinger S, Redman M, et al. Resolving individuals contributing trace amounts of DNA to highly complex mixtures using high-density SNP genotyping microarrays. *PLoS Genetics* 4(8):e1000167 (2008).|doi.org/10.1371/journal.pgen.1000167
+MRIFACE|Schwarz CG, Kremers WK, Therneau TM, et al. Identification of anonymous MRI research participants with face-recognition software. *New England Journal of Medicine* 381:1684–1686 (2019).|doi.org/10.1056/NEJMc1908881
+ROCHER|Rocher L, Hendrickx JM, de Montjoye YA. Estimating the success of re-identifications in incomplete datasets using generative models. *Nature Communications* 10:3069 (2019).|doi.org/10.1038/s41467-019-10933-3
+DPSGD|Abadi M, Chu A, Goodfellow I, et al. Deep learning with differential privacy. *Proceedings of the ACM Conference on Computer and Communications Security* (2016).|doi.org/10.1145/2976749.2978318
+SECAGG|Bonawitz K, Ivanov V, Kreuter B, et al. Practical secure aggregation for privacy-preserving machine learning. *Proceedings of the ACM Conference on Computer and Communications Security* (2017).|doi.org/10.1145/3133956.3133982
+MEMBER|Shokri R, Stronati M, Song C, Shmatikov V. Membership inference attacks against machine learning models. *IEEE Symposium on Security and Privacy* (2017).|doi.org/10.1109/SP.2017.41
+DLG|Zhu L, Liu Z, Han S. Deep leakage from gradients. *Advances in Neural Information Processing Systems* 32 (2019).|arxiv.org/abs/1906.08935
+RIEKE|Rieke N, Hancox J, Li W, et al. The future of digital health with federated learning. *npj Digital Medicine* 3:119 (2020).|doi.org/10.1038/s41746-020-00323-1
+PATI|Pati S, Baid U, Edwards B, et al. Federated learning enables big data for rare cancer boundary detection. *Nature Communications* 13:7346 (2022).|doi.org/10.1038/s41467-022-33407-5
+FEDPROX|Li T, Sahu AK, Zaheer M, et al. Federated optimization in heterogeneous networks. *Proceedings of Machine Learning and Systems* 2 (2020).|arxiv.org/abs/1812.06127
+SCAFFOLD|Karimireddy SP, Kale S, Mohri M, et al. SCAFFOLD: stochastic controlled averaging for federated learning. *Proceedings of the International Conference on Machine Learning* (2020).|proceedings.mlr.press/v119/karimireddy20a.html
+KAIROUZ|Kairouz P, McMahan HB, et al. Advances and open problems in federated learning. *Foundations and Trends in Machine Learning* 14(1–2):1–210 (2021).|doi.org/10.1561/2200000083
+GDPR|European Parliament and Council. Regulation (EU) 2016/679, General Data Protection Regulation (2016).|eur-lex.europa.eu/eli/reg/2016/679/oj
+DSHIFT|Finlayson SG, Subbaswamy A, Singh K, et al. The clinician and dataset shift in artificial intelligence. *New England Journal of Medicine* 385:283–286 (2021).|doi.org/10.1056/NEJMc2104626
+MLDEBT|Sculley D, Holt G, Golovin D, et al. Hidden technical debt in machine learning systems. *Advances in Neural Information Processing Systems* 28 (2015).|papers.nips.cc/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html
+CALDRIFT|Davis SE, Lasko TA, Chen G, Siew ED, Matheny ME. Calibration drift in regression and machine learning models for acute kidney injury. *Journal of the American Medical Informatics Association* 24(6):1052–1061 (2017).|doi.org/10.1093/jamia/ocx030
+SEPSIS|Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. *JAMA Internal Medicine* 181(8):1065–1070 (2021).|doi.org/10.1001/jamainternmed.2021.2626
+VICTIM|Lenert MC, Matheny ME, Walsh CG. Prognostic models will be victims of their own success, unless…. *Journal of the American Medical Informatics Association* 26(12):1645–1650 (2019).|doi.org/10.1093/jamia/ocz145
+SPC|Benneyan JC, Lloyd RC, Plsek PE. Statistical process control as a tool for research and healthcare improvement. *Quality and Safety in Health Care* 12(6):458–464 (2003).|doi.org/10.1136/qhc.12.6.458
+STABLE|Subbaswamy A, Saria S. From development to deployment: dataset shift, causality, and shift-stable models in health AI. *Biostatistics* 21(2):345–352 (2020).|doi.org/10.1093/biostatistics/kxz041
+PCCP|FDA. Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions, guidance for industry (2024).|www.fda.gov/regulatory-information/search-fda-guidance-documents
+AIRMF|NIST. Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (2023).|doi.org/10.6028/NIST.AI.100-1
+EUAIACT|European Parliament and Council. Regulation (EU) 2024/1689, Artificial Intelligence Act (2024).|eur-lex.europa.eu/eli/reg/2024/1689/oj
+CLAUDESCI|Anthropic. Claude Science, an AI workbench for scientists. Announcement, 30 June 2026; revised 3 December 2026.|www.anthropic.com/news/claude-science-ai-workbench
+CLAUDESCIDOCS|Anthropic. Claude Science documentation: overview, connectors and skills, your own compute, artifacts, the reviewer, and how Claude Science works with your data. Accessed 13 December 2026.|claude.com/docs/claude-science-in-claude/overview

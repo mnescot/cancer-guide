@@ -1,8 +1,0 @@
-LUECKEN2019|Luecken MD, Theis FJ. Current best practices in single-cell RNA-seq analysis: a tutorial. *Molecular Systems Biology* 15(6):e8746 (2019).|doi.org/10.15252/msb.20188746
-HEUMOS2023|Heumos L, Schaar AC, Lance C, et al. Best practices for single-cell analysis across modalities. *Nature Reviews Genetics* 24(8):550–572 (2023).|doi.org/10.1038/s41576-023-00586-w
-LEIDEN2019|Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. *Scientific Reports* 9:5233 (2019).|doi.org/10.1038/s41598-019-41695-z
-UMAP2018|McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction (2018 preprint).|arxiv.org/abs/1802.03426
-CHARI2023|Chari T, Pachter L. The specious art of single-cell genomics. *PLoS Computational Biology* 19(8):e1011288 (2023).|doi.org/10.1371/journal.pcbi.1011288
-BH1995|Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B* 57(1):289–300 (1995).|doi.org/10.1111/j.2517-6161.1995.tb02031.x
-GENEFORMER|Theodoris CV, Xiao L, Chopra A, et al. Transfer learning enables predictions in network biology. *Nature* 618:616–624 (2023).|doi.org/10.1038/s41586-023-06139-9
-KEDZIERSKA2025|Kedzierska KZ, Crawford L, Amini AP, Lu AX. Zero-shot evaluation reveals limitations of single-cell foundation models. *Genome Biology* 26:101 (2025).|doi.org/10.1186/s13059-025-03574-x
