@@ -14,13 +14,14 @@ doc = pymupdf.open(pdf)
 problems = []
 
 chapters = [n for part in book["parts"] for n in part["chapters"]]
-outline = [title for _, title, _ in doc.get_toc()]
+outline = doc.get_toc()
+headings = {title for level, title, _ in outline if level == 1}
 for n in chapters:
     title = (root / f"manuscript/ch{n:02}.md").read_text().split("\n", 1)[0][2:]
-    if not any(title in entry for entry in outline):
+    if title not in headings:
         problems.append(f"chapter {n} missing from PDF outline: {title}")
-for needed in ["Preface", "Introduction", "Glossary", "References", "Index"]:
-    if not any(needed in entry for entry in outline):
+for needed in ["Preface", "Introduction", "Glossary", "References", "Topic Index"]:
+    if needed not in headings:
         problems.append(f"'{needed}' missing from PDF outline")
 
 text = [page.get_text() for page in doc]

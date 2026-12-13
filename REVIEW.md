@@ -2,9 +2,20 @@
 
 13 December 2026 · [Third edition](AI-for-Cancer-Research-and-Clinical-Care.pdf) · [Evidence for each reference](REFERENCES.md) · [Companion labs](companion/)
 
-This file has two parts. The first describes the restructuring that produced the third edition. The second preserves the technical findings of the earlier review of the second edition, which remain valid for the code and numerical examples carried forward.
+The current review covers the new closing chapter. The earlier third-edition restructuring and second-edition technical review follow, with chapter numbers as they were at the time.
 
 All of this is AI-assisted work. Independent scientific and clinical peer review is outstanding.
+
+## Chapter 30 and the expanded third edition
+
+The baseline was the [29-chapter edition](https://github.com/mnescot/cancer-guide/tree/bba3102c95b99ed0791193dd410be2a728b255bb). The review focused on continuity, scientific scope, and reproducibility. Chapter 29 explains what a reviewer can infer from a workbench's execution record. The remaining gap was a check on what failed to enter that record in the first place. [Chapter 30](manuscript/ch30.md) follows Wexcombe's decision in Chapter 28, using the publications discussed in Chapter 21 as a question about trial identity. No new empirical claim about those publications is made.
+
+- The new investigation separates the number of matches at the service, the records retrieved, the records displayed, and the independent comparisons represented. The invented study table deliberately reverses the sign of a mean difference when duplicate publication is addressed.
+- Five new [technical references](REFERENCES.md#ref-codexrepo) identify the first-party Codex and Life Science Research materials inspected. The public plugin manifest at revision `31d70cc` reports version 1.0.3. The installed clients for Entrez, PMC Open Access, and ClinicalTrials.gov agreed with that source snapshot apart from a trailing newline in the local export.
+- The environment blocked requests to NCBI and ClinicalTrials.gov, including on retry. The [optional replay](companion/ch30/README.md) exercises the reviewed client implementations against synthetic responses. It reproduces the limited Entrez preview denominator, registry continuation token, and parsed PMC error. It provides no live study results, availability guarantee, or validation of a clinical claim.
+- The new notebook runs offline without a plugin. The example and its printed listings agree. The chapter checks also reproduce the effect of repeated reports and demonstrate how a consistent identifier substitution escapes a count check. All 30 notebooks ran from clean kernels under Python 3.12. Numerical spot checks and regression tests passed. The earlier source review remains partial.
+- The course, introduction, chapter transition, index, references, and generated glossary and solutions now include the second workbench chapter. The print pipeline accepts an optional Chromium executable path. The build used the npm distribution `@sparticuz/chromium@153.0.0` with Playwright because the default browser download was unavailable.
+- Chapter 30 occupies pages 969–1002 of the 1,096-page PDF. The strict build reported no overflowing blocks. Chromium joined words or repeated some bookmark labels at line breaks. The build now restores labels from the HTML headings. All 1,027 bookmarks match their headings, all bookmark destinations were preserved, and the PDF checks passed for 4,556 internal links, embedded fonts and residual markup.
 
 ## The third edition: what was restructured and why
 

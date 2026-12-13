@@ -44,11 +44,15 @@ Single-cell and spatial data|09
 Surgery|18
 Survival and survivorship|07,19,21
 Transplantation|07,19
-Trial matching and design|16,20
+Trial matching and design|16,20,30
 Visualization|11,12,22
 Hallmarks, staging and the care continuum|01
 Supervised learning and loss functions|02
 Observation process and label capture|02,06,21,29
-AI research workbenches and agents|13,29
-Provenance and execution records|05,24,29
-Skills, connectors and plugins|13,29
+AI research workbenches and agents|13,29,30
+Provenance and execution records|05,24,29,30
+Skills, connectors and plugins|13,29,30
+Codex|30
+Life Science Research plugin|30
+Evidence searches and pagination|13,30
+Linking trial reports|20,21,30

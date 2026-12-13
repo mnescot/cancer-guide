@@ -4,7 +4,7 @@
 
 <a href="AI-for-Cancer-Research-and-Clinical-Care.pdf"><img src="manuscript/cover.png" alt="Book cover: AI for Cancer Research and Clinical Care, third edition" width="226" align="right"></a>
 
-**Third edition · Graduate textbook · 1056 pages · 29 chapters, each with a runnable lab**
+**Third edition · Graduate textbook · 1,096 pages · 30 chapters, each with a runnable lab**
 
 *Methods, Platforms and Practice for Developers, Data Scientists and Clinicians*
 
@@ -60,7 +60,7 @@ pip install -r requirements-dev.txt jupyterlab
 jupyter lab companion/ch02/lab.ipynb
 ```
 
-Python 3.11 or later is required; the code was tested with Python 3.13 and the versions pinned in `requirements.txt`. Within a chapter the files share one namespace and run in the order the lab uses them (`example.py`, `explore.py`, then the `recipe_*.py` files), so use `tools/run_chapter.py` or the notebook, not the individual files.
+Python 3.11 or later is required. All 30 notebooks were tested with Python 3.12. The previous 29-chapter edition was also tested with Python 3.13 and the versions pinned in `requirements.txt`. Within a chapter the files share one namespace and run in the order the lab uses them (`example.py`, `explore.py`, then the `recipe_*.py` files). Use `tools/run_chapter.py` or the notebook to run them together.
 
 ## Chapters
 
@@ -137,6 +137,9 @@ Python 3.11 or later is required; the code was tested with Python 3.13 and the v
 | Chapter | Text | Notebook | Code |
 |---|---|---|---|
 | 29 · Using Claude Science for Cancer Research | [Markdown](manuscript/ch29.md) | [Lab](companion/ch29/lab.ipynb) | [Files](companion/ch29/) |
+| 30 · Using Codex and the Life Science Research Plugin | [Markdown](manuscript/ch30.md) | [Lab](companion/ch30/lab.ipynb) | [Files](companion/ch30/) |
+
+The [Chapter 30 notebook](companion/ch30/lab.ipynb) runs offline with no plugin or account. It explores incomplete searches, duplicate trial reports, and how revised counts affect a research decision. The separate [client replay](companion/ch30/README.md) tests the documented plugin behavior against synthetic responses.
 
 The book also contains a Preface, an Introduction, Appendix A (notation and mathematics), Appendix B (software environment), Appendix C (course guide), Appendix D (reference centers and disease sites), collected solutions, a glossary, references and an index.
 
@@ -168,6 +171,8 @@ npm install && npx playwright install chromium
 python tools/figures.py && python tools/build_book.py --strict && python tools/verify_pdf.py
 ```
 
+If you already have a compatible Chromium build, set `CHROMIUM_EXECUTABLE_PATH` to its executable for the print step. Otherwise Playwright uses its default build.
+
 After editing a `lab.md` or a companion file, run `python tools/check.py --generate NN` to rebuild that notebook and `python tools/manuscript.py NN --write-listings` to copy the code into the chapter. [`manuscript/STYLE.md`](manuscript/STYLE.md) is the guide for authors.
 
 ## Scope and limitations
@@ -176,4 +181,4 @@ This is an educational work drafted and revised with AI assistance. It has **not
 
 The eight cancer centers named in the book frame its scope only. Nothing describes their systems or practice, and no affiliation or endorsement is implied.
 
-Source verification is partial: see [REFERENCES.md](REFERENCES.md) for which citations were matched to bibliographic records and which remain unchecked, and [REVIEW.md](REVIEW.md) for the full list of what was and was not verified. Cloud services, regulations, guidelines and the Claude Science product described in Chapter 29 change; confirm details against current primary sources.
+Source verification is partial: see [REFERENCES.md](REFERENCES.md) for which citations were matched to bibliographic records and which remain unchecked, and [REVIEW.md](REVIEW.md) for the full list of what was and was not verified. Cloud services, regulations, guidelines and the research tools described in Chapters 29 and 30 change; confirm details against current primary sources.

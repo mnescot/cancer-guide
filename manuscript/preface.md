@@ -24,7 +24,7 @@ We assume that you can read Python, and that you have met probability and basic 
 
 ## How the book is organized
 
-The twenty-nine chapters fall into nine parts.
+The thirty chapters fall into nine parts.
 
 **Part I, Foundations** (Chapters 1 to 5), supplies the shared vocabulary: cancer and its care, machine learning, the framing of a clinical question, clinical data and time, and the software frameworks and validation methods used in every later chapter. Read these in order.
 
@@ -42,7 +42,7 @@ The twenty-nine chapters fall into nine parts.
 
 **Part VIII, Capstone** (Chapter 28), carries a single project from question to decision memo.
 
-**Part IX, Working with an AI Research Workbench** (Chapter 29), shows how to carry out the work of the book with an AI agent that plans, codes and queries scientific databases, using Claude Science as the example, and how to verify what such an agent returns.
+**Part IX, Working with an AI Research Workbench** (Chapters 29 and 30), examines how to specify and verify work delegated to an AI assistant. We use Claude Science to study the review process, then Codex and the Life Science Research plugin to trace an evidence search into a reproducible analysis.
 
 After Part I, the parts are largely independent, and the Introduction suggests routes through the book for different readers. Within a chapter, sections build on one another and should be read in sequence.
 
@@ -74,7 +74,7 @@ This edition is a thorough restructuring. Earlier editions presented each topic 
 - Every chapter has been rewritten as continuous, sectioned exposition in which concepts are defined before they are used, with learning objectives, worked examples, a summary, key terms and graded exercises.
 - The chapters on frameworks and libraries and on the three cloud platforms have been expanded substantially.
 - Chapters are grouped into parts with explicit transitions between them, and material formerly scattered across supplementary sections has been integrated into the chapters where it belongs.
-- A new closing chapter covers the use of an AI research workbench, Claude Science, for the work described throughout the book.
+- Two closing chapters cover Claude Science, Codex and the Life Science Research plugin. Both labs run without an account or a network connection.
 - The book is typeset by a new open pipeline, with numbered figures, tables, listings and equations, a glossary and an index.
 
 ## A caution, stated plainly

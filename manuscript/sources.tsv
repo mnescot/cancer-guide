@@ -263,3 +263,8 @@ AIRMF|NIST. Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST
 EUAIACT|European Parliament and Council. Regulation (EU) 2024/1689, Artificial Intelligence Act (2024).|eur-lex.europa.eu/eli/reg/2024/1689/oj
 CLAUDESCI|Anthropic. Claude Science, an AI workbench for scientists. Announcement, 30 June 2026; revised 3 December 2026.|www.anthropic.com/news/claude-science-ai-workbench
 CLAUDESCIDOCS|Anthropic. Claude Science documentation: overview, connectors and skills, your own compute, artifacts, the reviewer, and how Claude Science works with your data. Accessed 13 December 2026.|claude.com/docs/claude-science-in-claude/overview
+CODEXREPO|OpenAI. Codex coding agent, local and cloud interfaces.|github.com/openai/codex
+LSPLUGIN|OpenAI. Life Science Research plugin and research router, reviewed 13 December 2026.|github.com/openai/plugins/tree/main/plugins/life-science-research
+LSENTREZ|OpenAI. Life Science Research, NCBI Entrez skill and client.|github.com/openai/plugins/tree/main/plugins/life-science-research/skills/ncbi-entrez-skill
+LSPMC|OpenAI. Life Science Research, PMC Open Access skill and client.|github.com/openai/plugins/tree/main/plugins/life-science-research/skills/ncbi-pmc-skill
+LSTRIALS|OpenAI. Life Science Research, ClinicalTrials.gov v2 skill and client.|github.com/openai/plugins/tree/main/plugins/life-science-research/skills/clinicaltrials-skill

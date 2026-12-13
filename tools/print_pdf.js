@@ -7,7 +7,9 @@ const { chromium } = require('playwright');
 
 (async () => {
   const [input, output] = process.argv.slice(2).map((p) => path.resolve(p));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
+  });
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));

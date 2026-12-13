@@ -38,9 +38,11 @@ Each week has a reading, a lab from the companion repository, a question for dis
 | 11 | 20, 21 | 20 | Which patients disappear from the analysis? | Weighted comparison; missing-outcome sensitivity analysis |
 | 12 | 22, 23; skim 24, 25 | 23 | Can the display show the wrong release? | Accessible figure with table; release state machine |
 | 13 | 26, 27 | 27 | Which failure should stop the service? | Privacy assumptions; incident rehearsal |
-| 14 | 28, 29 | 28 | What would justify a prospective study? | Capstone, decision memo and oral defense |
+| 14 | 28, 29, 30 | 28, 30 | What would justify a prospective study? | Capstone, decision memo and oral defense |
 
 A ten-week quarter can omit Chapters 10, 14, 16, 19, 24 and 25 and combine weeks 12 and 13. A course for clinical trainees can replace weeks 12 and 13 with a longer treatment of Chapters 17, 20 and 22. A course on computational biology can spend three weeks on Chapters 8 to 10 and 15, and treat Chapters 23 to 27 in one.
+
+In the final workshop, submit the Chapter 30 report-to-trial table with the capstone memo. Have a second team challenge one linkage and rerun the sensitivity analysis. The offline lab requires no plugin account or external access.
 
 Chapter 29 can also be introduced early, as a guide to using AI assistants during the course. If students are permitted to use such tools, require them to follow its method: a written specification before any code is generated, the controls of Section 29.4, and a statement of what was verified and how.
 

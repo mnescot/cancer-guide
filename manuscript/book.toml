@@ -49,5 +49,5 @@ chapters = [28]
 
 [[parts]]
 title = "Working with an AI Research Workbench"
-intro = "How to do the work of this book with an agent that plans, codes, queries databases and keeps a record, using Claude Science as the example: what may enter it, how to direct it, and how to verify what it returns."
-chapters = [29]
+intro = "How to direct and verify agent-assisted research. Chapter 29 examines Claude Science. Chapter 30 uses Codex and the Life Science Research plugin to follow a question from public sources to a tested analysis and a decision memo."
+chapters = [29, 30]

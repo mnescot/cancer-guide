@@ -177,5 +177,6 @@ A chapter may rely on concepts from earlier chapters (with a reminder and cross-
 | 27 | Monitoring, MLOps and Clinical Governance | data, label and concept drift; monitoring statistics; alerting; change control and rollback; incident response; governance committees; lifecycle regulation |
 | 28 | Capstone: The Morning Review Queue | integrates all of the above |
 | 29 | Using Claude Science for Cancer Research | AI research workbench; agent; skills, connectors, plugins; artifacts and provenance; the reviewer (consistency vs validity); the data boundary (no PHI, not for clinical use); design effect; packaging methods as skills |
+| 30 | Using Codex and the Life Science Research Plugin | Search scope, typed identifiers, coverage checks, report linkage, independent replication, and controlled updates |
 
 The three cloud chapters (23 to 25) share one workload: a regional research network that receives 12,000 synthetic study summaries overnight and must publish one consistent scored release by 07:00. Chapter 23 introduces cloud concepts from scratch and studies execution and retries; Chapter 24 studies identity, environments and governed promotion; Chapter 25 studies analytics, query reproducibility and cost.

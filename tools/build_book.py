@@ -340,6 +340,30 @@ def toc_pages(toc):
     return pages, len(doc)
 
 
+def normalize_outline():
+    """Restore heading text that Chromium joins or repeats at line breaks."""
+    import pymupdf
+    headings = [(int(level), " ".join(html.unescape(re.sub(r"<[^>]+>", "", title)).split()))
+                for level, title in re.findall(r"<h([1-6])[^>]*>(.*?)</h\1>",
+                                               HTML.read_text(), flags=re.S)]
+
+    def compact(label):
+        return "".join(label.split()).casefold()
+
+    with pymupdf.open(PDF) as doc:
+        outline = doc.get_toc(simple=False)
+        if len(outline) != len(headings):
+            raise ValueError("PDF outline length differs from the HTML heading count")
+        for (level, title), (depth, label, _, target) in zip(headings, outline):
+            if level != depth or compact(title) not in compact(label):
+                raise ValueError(f"PDF bookmark {label!r} does not match heading {title!r}")
+            if title != label:
+                # Edit only Title, preserving destinations, structure and expansion.
+                doc.xref_set_key(target["xref"], "Title", pymupdf.get_pdf_str(title))
+        if doc.is_dirty:
+            doc.saveIncr()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--html", action="store_true", help="write build/book.html and stop")
@@ -363,6 +387,7 @@ def main():
     report = print_pdf()
     pages2, total = toc_pages(toc)
     assert pages == pages2, "contents page numbers moved between passes"
+    normalize_outline()
     for item in report["overflow"]:
         print("  overflow:", item)
     print(f"Built {PDF.name}: {total} pages, {report['math']} formulas, {len(report['overflow'])} overflowing blocks")

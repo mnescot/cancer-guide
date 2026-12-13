@@ -80,11 +80,11 @@ It may help to have the book's main arguments stated in advance. Each will be de
 
 **Part VIII: Capstone.** Chapter 28 builds the Wexcombe morning call service from question to decision memo.
 
-**Part IX: Working with an AI Research Workbench.** Chapter 29 revisits the whole book from the position of a scientist directing an AI agent, using Claude Science as the example. It sets out what data may enter such a tool, how to specify an analysis, and why checking that a report matches what was run is different from checking that the right thing was run.
+**Part IX: Working with an AI Research Workbench.** Chapter 29 revisits the whole book from the position of a scientist directing an AI agent, using Claude Science as the example. It sets out what data may enter such a tool, how to specify an analysis, and why checking that a report matches what was run is different from checking that the right thing was run. Chapter 30 follows a related question through Codex and the Life Science Research plugin. It shows how a result can change when a search stops too early or two articles describe one trial.
 
 ## Routes through the book
 
-Everyone should read Part I. Clinicians may skim Chapter 1, and experienced machine learning practitioners may skim the first eight sections of Chapter 2, though both chapters establish terms and examples that later chapters assume. After Part I, the following routes suit particular interests. Chapter 28 is a fitting end to any of them, and Chapter 29 is relevant to every reader who expects to work with AI assistants.
+Everyone should read Part I. Clinicians may skim Chapter 1, and experienced machine learning practitioners may skim the first eight sections of Chapter 2, though both chapters establish terms and examples that later chapters assume. After Part I, the following routes suit particular interests. Chapter 28 is a fitting end to any of them, and the pair of workbench chapters (Chapters 29 and 30) is relevant to every reader who expects to work with AI assistants.
 
 | Reader's interest | Chapters after Part I |
 |---|---|

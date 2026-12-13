@@ -109,4 +109,18 @@ assert s["status"](1, 1, [-1], [1]) == "inspect clock"
 assert s["status"](1, 1, [9], [2]) == "invalid outcome"
 reject(s["reconcile"], ["A", "A"], ["A", "B"])
 assert (85 - 22, 51 - 22, 51 - (22 + 30)) == (63, 29, -1)
+
+# Exercises 30.3 and 30.6. A duplicate report changes the report mean only.
+s = lab(30, "explore", "recipe_checks", "recipe_update")
+extra = dict(s["rows"], R7=s["rows"]["R3"], R8=s["rows"]["R3"])
+eligible, excluded, links = s["screen"](tuple(extra), extra)
+assert eligible == s["trials"] and excluded == s["excluded"]
+assert sum(s["rd"][t] for t in links.values()) == 0
+swapped = s["Page"]("demo-v1", 6, 3, ("R4", "R5", "R9"))
+ids = s["collect"]([s["first"], swapped])
+reject(s["screen"], ids, s["rows"])
+copied = s["rows"].copy()
+copied["R9"] = copied.pop("R6")
+assert s["screen"](ids, copied)[0] == s["trials"]
+assert s["fingerprint"](copied) != s["fingerprint"](s["rows"])
 print("Review calculations and regression cases passed.")

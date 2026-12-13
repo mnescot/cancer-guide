@@ -27,7 +27,9 @@ Students need introductory probability and statistics and the ability to read Py
 | 11 | 20, 21 | [20](companion/ch20/lab.ipynb) | Which patients disappear from the analysis? | Weighted comparison; missing-outcome sensitivity analysis |
 | 12 | 22, 23; skim 24, 25 | [23](companion/ch23/lab.ipynb) | Can the display show the wrong release? | Accessible figure with table; release state machine |
 | 13 | 26, 27 | [27](companion/ch27/lab.ipynb) | Which failure should stop the service? | Privacy assumptions; incident rehearsal |
-| 14 | 28, 29 | [28](companion/ch28/lab.ipynb) | What would justify a prospective study? | Capstone, decision memo and oral defense |
+| 14 | 28, 29, 30 | [28](companion/ch28/lab.ipynb), [30](companion/ch30/lab.ipynb) | What would justify a prospective study? | Capstone, decision memo and oral defense |
+
+In the final workshop, submit the Chapter 30 report-to-trial table with the capstone memo. Have a second team challenge one linkage and rerun the sensitivity analysis. The offline lab requires no plugin account or external access.
 
 Chapter 29 (using an AI research workbench) can also be assigned in week 1 as the course policy on AI assistants: a written specification before code is generated, the controls of its Section 29.4, and a statement of what was verified.
 
