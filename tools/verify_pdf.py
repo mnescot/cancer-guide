@@ -32,7 +32,7 @@ for page in book:
         else:
             target=int(a["page"])+(a["kind"]==pymupdf.LINK_GOTO)
             assert 1<=target<=len(book), a
-            if page.number in (2,3):
+            if contents[page.number][1].startswith("Contents "):
                 targets.add(target)
             local+=1
 for n,p in chapters.items():
@@ -40,6 +40,20 @@ for n,p in chapters.items():
     assert title in book[p-1].get_text() and p in targets, title
     assert f"companion/ch{n:02}/lab.ipynb" in lab_links
 assert len(lab_links)==26
+titles = [t for _,t,_ in contents]
+assert all(t in titles for t in ("Preface", "Introduction", "The independent examination",
+                                 "Solutions and assessment criteria"))
+assert titles.count("Problems and solutions") == 26
+assert len([pg for pg in book if pg.get_images()]) == 13
+for n,start in chapters.items():
+    end=chapters.get(n+1, titles.index("A research record that survives a handoff")+1)
+    within=titles[start-1:end-1]
+    assert within.count("Problems and solutions")==1
+    source=(root/f"manuscript/{n:02}.md").read_text()
+    sections=source.split("## In depth")[1].split("### ")[0]
+    headings=re.findall("^## (.*)$",sections,re.M)
+    assert len(headings)>=3 and set(headings).issubset(within), n
+assert "effective sample size is 64" in " ".join(" ".join(p.get_text() for p in book).split())
 print(len(book),"pages rendered,",local,"internal links,",external,"HTTPS links,",
       len(lab_links),"distinct notebook paths")
 print("Remote URLs were checked for structure only.")

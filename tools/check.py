@@ -26,7 +26,17 @@ for src in sorted((root / "manuscript").glob("[0-9][0-9].md")):
     for recipe in sorted(folder.glob("recipe*.py")):
         cells.extend([md("### Extended example\n\n"+recipe.read_text().splitlines()[0][2:]),
                       py(recipe.read_text().rstrip())])
+    questions = rest.split("## In depth\n")[1].split("\n---")[0].split("\n### ")
+    assert len(questions) == 4, n
+    case, solution, assignment = questions[1:]
     cells.append(md("### Debrief\n\n"+(folder/"answer.md").read_text().strip()))
+    cells.extend([
+        md("## Graduate problem\n\n### "+case.strip()),
+        py("# Show your calculation here before reading the worked reasoning."),
+        md("### "+solution.strip()),
+        md("### "+assignment.strip()),
+        md("**Your response**  \nState your assumptions and identify one observation that would change your conclusion.")
+    ])
     for i, cell in enumerate(cells):
         cell.id = f"ch{n}-cell-{i+1}"
     notebook = nb.v4.new_notebook(cells=cells, metadata=dict(

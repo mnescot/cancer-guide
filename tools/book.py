@@ -2,6 +2,7 @@
 import math
 import random
 import re
+from figures import figure
 import os
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -24,7 +25,7 @@ pale, sand, grey = "#E6F4F0", "#FFF1E5", "#496376"
 rule, white, mint, orange = "#B8D1D3", "#FFFFFF", "#85EDCF", "#FF946B"
 for key, filename in dict(S="open-sans/OpenSans-Regular", B="open-sans/OpenSans-Bold",
                           X="open-sans/OpenSans-ExtraBold", T="noto/NotoSerif-Regular",
-                          M="dejavu/DejaVuSansMono").items():
+                          D="dejavu/DejaVuSans", M="dejavu/DejaVuSansMono").items():
     fonts.registerFont(TTFont(key, f"/usr/share/fonts/truetype/{filename}.ttf"))
 pdf = Canvas("AI-for-Cancer-Research-and-Clinical-Care.pdf", pagesize=(W,H),
              invariant=1, pageCompression=1)
@@ -34,6 +35,11 @@ pdf.setAuthor("Cancer Guide project")
 url = "https://github.com/mnescot/cancer-guide"
 parts = {1:"Designing a study", 6:"Molecular and imaging data", 11:"Learning across modalities",
          13:"Discovery and clinical practice", 21:"Cloud and governance", 26:"Worked project"}
+def sections(txt):
+    return [b.split("\n", 1) for b in re.split("^## ", txt.strip(), flags=re.M)[1:]]
+preface = sections((ms/"preface.md").read_text())
+intro_pages = sections((ms/"introduction.md").read_text())
+detail, seminar = {}, {}
 chapters, extra, features = {}, defaultdict(list), {}
 for entry in (ms/"extra.md").read_text().strip().split("\n@@\n"):
     header, content = entry.split("\n",1)
@@ -50,15 +56,29 @@ refnum = {k:i+1 for i,(k,*_) in enumerate(sources)}
 for f in sorted(ms.glob("[0-9][0-9].md")):
     title,body = f.read_text().strip().split("\n",1)
     main, refs = body.rsplit("Sources: ",1)
+    if "## In depth" in main:
+        start,rest = main.split("## In depth")
+        end,lab = rest.split("\n---\n")
+        study,prompt = end.split("\n### ",1)
+        detail[int(f.stem)] = sections(study)
+        seminar[int(f.stem)] = ("### "+prompt).strip()
+        main=start.strip()+"\n\n---\n"+lab
     chapters[int(f.stem)] = (title[2:], *[s.strip() for s in main.split("\n---\n")],
                              [refnum[k] for k in refs.split(",")])
-assert set(refnum.values()) == {i for *_, refs in chapters.values() for i in refs}
+assert set(refnum.values()) == {i for *_, refs in chapters.values() for i in refs} | {refnum["SCORE"]}
+ref_pages=math.ceil(len(sources)/11)
+plates = {}
+for article in (ms/"figures.md").read_text().strip().split("\n@@\n"):
+    header, description, first, second = article.splitlines()
+    n, name = header.split("|")
+    plates[int(n)] = (name, description, first, second)
 starts = {}
-nextpage = 9
+nextpage = 8 + len(preface) + len(intro_pages)
 for i in chapters:
     starts[i] = nextpage
-    nextpage += 3 + len(extra[i]) + (i in features)
-back = nextpage
+    nextpage += 3 + len(detail.get(i,[])) + int(i in seminar) + int(i in plates) + len(extra[i]) + (i in features)
+course = sections((ms/"course.md").read_text())
+back = nextpage + len(course)
 page = 0
 def rect(x,y,w,h,c):
     pdf.setFillColor(HexColor(c))
@@ -88,7 +108,8 @@ def link(target,x,y,w,h):
         pdf.linkRect("",str(target),box,relative=0,thickness=0)
 def para(text,y,size=10.6,lead=15.6,x=L,w=width,font="T",c=ink,draw=True):
     style = ParagraphStyle("p",fontName=font,fontSize=size,leading=lead,textColor=HexColor(c))
-    p = Paragraph(escape(text),style)
+    html = re.sub(r"\[([A-Za-z0-9]+)\]", lambda m: f'<a href="#ref{refnum[m[1]]}" color="{teal}">[{refnum[m[1]]}]</a>' if m[1] in refnum else m[0], escape(text))
+    p = Paragraph(html,style)
     _,h = p.wrap(w,900)
     if draw:
         p.drawOn(pdf,x,H-y-h)
@@ -201,7 +222,16 @@ def flow(body,y,sz,draw=True):
             return table(items[i:],y+6,draw)
         if t.startswith("!"):
             return graphic(t[1:],y+4) if draw else y+152
-        if t.startswith("## "):
+        if t.startswith("= "):
+            if draw:
+                rect(L,y,width,28,pale)
+                rect(L,y,2.4,28,teal)
+                label(W/2,y+7.5,t[2:],10.6,"D",navy,"center",width-19)
+            y+=36
+        elif t.startswith("### "):
+            if draw: label(L,y+4,t[4:],13.8,"B",teal,limit=width)
+            y+=27
+        elif t.startswith("## "):
             if draw: label(L,y+3,t[3:],14.3,"B",teal,limit=width)
             y+=26
         elif t.startswith("> "):
@@ -265,28 +295,22 @@ def cover():
         dot(*p,3.4,mint)
     rect(0,618,W,66,navy)
     rect(L,41,30,4,orange)
-    label(87,37,"A PRACTICAL FIELD GUIDE     /     FIRST EDITION",10,"B",mint)
+    label(87,37,"GRADUATE TEXTBOOK     /     SECOND EDITION",10,"B",mint)
     label(L,75,"AI for Cancer",50,"X",white,limit=width)
     label(L,134,"Research and",50,"X",white,limit=width)
     label(L,193,"Clinical Care",50,"X",white,limit=width)
     label(L,262,"From molecular data to clinical decisions",17,"S",mint)
     line(L,630,R,630,"#49707A")
     label(L,647,"26 CHAPTERS     /     PYTHON + JUPYTER",10,"B",white)
-    label(R,647,"01",10,"B",orange,"right")
+    label(R,647,"02",10,"B",orange,"right")
 cover()
-begin("preface","How to use this book","First edition   /   Preface")
-y=heading("How to use this book")
-fit("""A better model score can still mean a worse morning in clinic. This book starts with three phone calls, follows the data that might prioritize them and ends with a working evaluation. Along the way we examine where the same reasoning changes in a molecular laboratory, a reading room and a trial office.
-## Choose a reading route
-Clinicians and clinical analysts can begin with Chapters 1, 4, 15 and 19, then inspect the capstone's denominators. Developers can follow Chapters 2, 3 and 20 through 26. Computational scientists can start with the measurement problems in Chapters 5 through 14. Everyone should read the sections on missing data, governance and the limits of prediction.
-## Run the examples
-In the companion repository, open companion/ch01/lab.ipynb and run cells in order. Each chapter has an independent Python example and an extension that uses its variables. The notebooks include answers. Source numbers below each lab link to the reading list. Use the contents and index in the page header to navigate.
-## Scope and responsibility
-All worked cases and datasets are fictional. These examples teach research methods. They are unsuitable for patient care, diagnosis, dosing or treatment selection. Obtain clinical, statistical, ethics, privacy, security and regulatory review appropriate to any real use. Check current guidance, model licenses, API versions and institutional policies. This independent, AI-generated guide has not undergone external clinical peer review.""",y,552,10.75)
-rect(L,567,width,58,navy)
-label(L+13,577,"COMPANION REPOSITORY    /    SOURCE AND NOTEBOOKS",8.3,"B",mint)
-label(L+13,596,url,11.5,"B",white)
-link(url,L,567,width,58)
+def essay(key, title, body, running, tag, level=1):
+    begin(key,title,running,level)
+    label(L,56,tag.upper(),9,"X",copper)
+    y=heading(title,77)
+    fit(body,y,630,11.2)
+for j,(name,body) in enumerate(preface):
+    essay("preface" if j==0 else f"preface{j}",name,body,"Second edition","Graduate textbook",int(j>0))
 for j,(start,end) in enumerate([(1,13),(13,27)]):
     begin(["toc","toc2"][j],"Contents "+str(j+1),"Contents   /   "+str(j+1)+" of 2")
     y=heading("Contents")
@@ -298,22 +322,28 @@ for j,(start,end) in enumerate([(1,13),(13,27)]):
         line(L,y+18,R,y+18,"#DBE5E7",.45)
         return y+25
     if j==0:
-        y=tocrow("How to use this book",2,"preface",y)
-        y=tocrow("Eight centers as a guide to scope",5,"centers0",y)
-        y=tocrow("Disease-specific questions",7,"paths0",y)
+        y=tocrow("Preface",2,"preface",y)
+        y=tocrow("Introduction",4+len(preface),"intro",y)
+        y=tocrow("Eight centers as a guide to scope",4+len(preface)+len(intro_pages),"centers0",y)
+        y=tocrow("Disease-specific questions",6+len(preface)+len(intro_pages),"paths0",y)
     for n in range(start,end):
         if n in parts:
             label(L,y+6,parts[n].upper(),9.4,"X",teal)
             y+=27
         y=tocrow(chapters[n][0],starts[n],f"ch{n}",y,f"{n:02}")
     if j==1:
+        y=tocrow("Course project, examination and grading",nextpage,"course",y)
         y=tocrow("Glossary",back,"glossary",y)
         y=tocrow("Sources and further reading",back+2,"sources",y)
-        y=tocrow("Subject index",back+8,"index",y)
+        y=tocrow("Subject index",back+2+ref_pages,"index",y)
     else:
         label(L,608,"CONTINUE TO CHAPTERS 13–26   >",9.6,"B",teal)
         link("toc2",L,602,220,22)
     assert y<=642,y
+for j,(name,body) in enumerate(intro_pages):
+    essay("intro" if j==0 else f"intro{j}",name,body,"Introduction","Foundations   /   "+str(j+1),int(j>0))
+label(L,610,url,10.25,"B",teal)
+link(url,L,605,width,21)
 for section,title,desc in [
     ("centers","Eight centers as a guide to scope",
      "These public program links frame the breadth of oncology. Each exercise below is fictional. No institutional participation, endorsement or use of these systems is implied."),
@@ -350,6 +380,18 @@ for i,(title,one,two,lab,refs) in chapters.items():
     fit(one,115)
     begin("method"+n,"Method",head,1)
     fit(two,60,627,11.35)
+    for j,(name,body) in enumerate(detail.get(i,[])):
+        if name != "A decision memo for the service":
+            essay(f"study{n}_{j}",name,body,head,f"Section {i}.{j+1}")
+    if i in plates:
+        name,desc,first,second=plates[i]
+        begin("plate"+n,name,head,1)
+        label(L,55,"FIGURE "+n+".1     /     READING THE DATA",9.1,"X",copper)
+        y=heading(name,76)
+        y=para(desc,y,10.5,15.2)+13
+        pdf.drawImage(figure(i),L,H-y-227,width,227)
+        line(L,y+239,R,y+239)
+        fit(first+"\n"+second,y+253,627,10.75)
     if i in features:
         key,body=features[i]
         begin("frontier"+n,key,head,1)
@@ -384,6 +426,20 @@ for i,(title,one,two,lab,refs) in chapters.items():
         if i==26 and not j:code=code.split('print("capture')[0]+'print(compare(3))'
         y=codeblock(code,y,270 if i in (3,8,9,12) else 330)
         fit(content[1]+"\n> "+content[2],y,626,10.7)
+    if i == 26:
+        name,body=detail[i][-1]
+        essay("memo",name,body,head,"Capstone    /    Conclusion")
+    if i in seminar:
+        begin("problems"+n,"Problems and solutions",head,1)
+        y=heading("Problems and solutions")
+        y=fit(seminar[i],y,531,11.2)
+        rect(L,548,width,74,pale)
+        label(L+12,558,"LAB "+n+"    /    CHECK YOUR RESULT",8.7,"B",teal)
+        end=para((folder/"answer.md").read_text().strip(),576,9.5,13.1,L+12,width-24,"S")
+        assert end<621,(page,end)
+assert page+1==nextpage
+for j,(name,body) in enumerate(course):
+    essay("course" if not j else "course"+str(j),name,body,"Teaching guide   /   Project and assessment","Course project   /   "+str(j+1),int(j>0))
 assert back==page+1
 for j in range(2):
     begin("glossary" if not j else "glossary2","Glossary "+str(j+1),"Reference   /   Terms")
@@ -394,9 +450,9 @@ for j in range(2):
         end=para(definition,y+6,9.55,13.2,L+117,width-117,"S")
         assert end<=y+48,(term,end-y)
         y+=49
-for j in range(6):
+for j in range(ref_pages):
     begin("sources" if not j else "sources"+str(j),"Sources "+str(j+1),
-          f"Reference   /   Reading list   /   {j+1} of 6")
+          f"Reference   /   Reading list   /   {j+1} of {ref_pages}")
     y=heading("Sources and further reading")
     for k,(key,name,source) in enumerate(sources[j*11:j*11+11]):
         idx=refnum[key]
@@ -407,7 +463,7 @@ for j in range(6):
         label(L+31,y+24,source,8.8,"S",teal,limit=width-32)
         link("https://"+source,L,y,width,42)
         y+=48
-    if j==5:
+    if j==ref_pages-1:
         para("Links identify publications and official documentation. Service features, terms and guidance can change. Check the current edition before making operational decisions.",y+7,10,15)
 for j in range(2):
     begin("index" if not j else "index2","Subject index "+str(j+1),

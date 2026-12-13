@@ -4,15 +4,24 @@
 
 <a href="AI-for-Cancer-Research-and-Clinical-Care.pdf"><img src="manuscript/cover.png" alt="Book cover with a stylized tissue section and cell network" width="226" align="right"></a>
 
-**First edition · 114 pages · 26 chapters and labs**
+**Second edition · Graduate textbook · 248 pages · 26 chapters and labs**
 
 Which three people should a nurse review when ten are flagged? How does a missing molecular assay change a prediction? Why can a model score well on a new slide yet fail at a new hospital?
 
-This field guide pairs oncology questions with executable experiments for clinicians, analysts, computational researchers and developers. It includes a center-by-center reading map, worked examples, extended implementations, a glossary, 64 reading references and a linked subject index.
+This textbook pairs oncology questions with executable experiments for clinicians, analysts, computational researchers and developers. A new preface and introduction lead into 26 expanded chapters with mathematical derivations, worked cases, quantitative figures and problems with solutions. The book includes 76 references, a glossary and a linked subject index.
 
 The final project trains a model on simulated discharges, compares two daily queues under a fixed capacity, bootstraps paired differences and measures the consequences of missing data. The distinction between finding events and preventing them runs throughout the book.
 
 <br clear="right">
+
+## Study or teach the course
+
+- [Preface](manuscript/preface.md) and [introduction](manuscript/introduction.md) explain prerequisites, measurement, probability, representation learning and causal questions.
+- [Fourteen-week syllabus](COURSE.md) connects seminar questions to labs and assessable work.
+- [Project, journal club, examination and grading guide](manuscript/course.md) support an interdisciplinary course.
+- [Capstone notebook](companion/ch26/lab.ipynb) adds paired tie-order experiments and a controlled study of outcome drift and missing measurements.
+
+Each notebook includes a graduate problem, a space to attempt the calculation, worked reasoning and a further investigation. Try the problem before reading the solution.
 
 ## Run a lab
 
@@ -102,11 +111,12 @@ The PDF is composed from the Markdown chapter files, the extended essays, the Py
 ```bash
 python -m pip install -r requirements-dev.txt
 python tools/check.py
+python tools/check_results.py
 python tools/book.py
 python tools/verify_pdf.py
 ```
 
-After changing the lab sources, run `python tools/check.py --generate` to regenerate and execute the notebooks. Without that flag it compares them with their sources and executes them in fresh kernels. The PDF check renders every page, checks glyphs, internal targets, contents and notebook paths, and checks external URL structure. It does not contact external sources.
+After changing the lab sources, run `python tools/check.py --generate` to regenerate and execute the notebooks. Without that flag it compares them with their sources and executes them in fresh kernels. The results check independently recomputes selected quantities from all 26 chapters. The PDF check renders every page, checks glyphs, internal targets, contents and notebook paths, and checks external URL structure. It does not contact external sources.
 
 ## Scope and limitations
 

@@ -62,3 +62,15 @@ MEDGEM|Google Health AI Developer Foundations. MedGemma model documentation|deve
 LORA|Hu et al. Low-rank adaptation of large language models (2021)|arxiv.org/abs/2106.09685
 SPIRIT|Rivera et al. SPIRIT-AI trial protocol extension (2020)|doi.org/10.1038/s41591-020-1037-7
 GMLP|IMDRF. Good machine learning practice for medical devices|www.imdrf.org/
+SCORE|Gneiting and Raftery. Strictly proper scoring rules (2007)|doi.org/10.1198/016214506000001437
+CV|Varma and Simon. Bias in error estimation with cross-validation (2006)|doi.org/10.1186/1471-2105-7-91
+CAL|Van Calster et al. Calibration and predictive analytics (2019)|doi.org/10.1186/s12916-019-1466-7
+ELASTIC|Zou and Hastie. Regularization and selection via the elastic net (2005)|doi.org/10.1111/j.1467-9868.2005.00503.x
+STACK|Wolpert. Stacked generalization (1992)|doi.org/10.1016/S0893-6080(05)80023-1
+RRF|Cormack et al. Reciprocal rank fusion (2009)|doi.org/10.1145/1571941.1572114
+ATTN|Vaswani et al. Attention is all you need (2017)|arxiv.org/abs/1706.03762
+EMULATION|Hernán and Robins. Causal Inference: What If (2020)|miguelhernan.org/whatif
+MISSING|National Research Council. Missing data in clinical trials (2010)|doi.org/10.17226/12955
+WILSON|Wilson. Probable inference and the law of succession (1927)|doi.org/10.1080/01621459.1927.10502953
+AWSLOCK|AWS. Conditional write operations in DynamoDB|docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
+BOOT|Efron and Tibshirani. An introduction to the bootstrap (1993)|doi.org/10.1201/9780429246593
