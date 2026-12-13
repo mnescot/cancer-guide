@@ -1,0 +1,64 @@
+DECIDE|Vasey et al. Early evaluation of AI decision support, DECIDE-AI (2022)|doi.org/10.1038/s41591-022-01772-9
+TRIPOD|Collins et al. TRIPOD+AI reporting statement (2024)|doi.org/10.1136/bmj-2023-078378
+FHIR|HL7. FHIR R4 specification and resource definitions|hl7.org/fhir/R4/
+OMOP|OHDSI. OMOP common data model documentation|ohdsi.github.io/CommonDataModel/
+MCode|HL7. Minimal Common Oncology Data Elements implementation guide|hl7.org/fhir/us/mcode/
+SK|scikit-learn. Cross-validation and grouped data|scikit-learn.org/stable/modules/cross_validation.html
+MONAI|Project MONAI. Medical imaging framework and transforms|docs.monai.io/en/stable/
+TORCH|PyTorch. Autograd mechanics and evaluation mode|docs.pytorch.org/docs/stable/notes/autograd.html
+DCA|Vickers and Elkin. Decision curve analysis (2006)|doi.org/10.1177/0272989X06295361
+MIRAI|Yala et al. Mammography-based breast cancer risk prediction (2021)|doi.org/10.1126/scitranslmed.aba4373
+SURV|scikit-survival. Evaluating survival models|scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html
+AJ|Austin et al. Introduction to competing risks (2016)|doi.org/10.1161/CIRCULATIONAHA.115.017719
+GDC|National Cancer Institute. Genomic Data Commons documentation|docs.gdc.cancer.gov/
+CLINVAR|NCBI. ClinVar archive and interpretation resources|www.ncbi.nlm.nih.gov/clinvar/
+AMP|Li et al. Standards for somatic variant reporting in cancer (2017)|doi.org/10.1016/j.jmoldx.2016.10.002
+SCAN|Wolf et al. SCANPY for single-cell gene expression data (2018)|doi.org/10.1186/s13059-017-1382-0
+SQUID|Palla et al. Squidpy for spatial molecular data (2022)|doi.org/10.1038/s41592-021-01358-2
+PSEUDO|Squair et al. False discoveries in single-cell expression studies (2021)|doi.org/10.1038/s41467-021-25960-2
+MOFA|Argelaguet et al. MOFA+ multi-modal factor analysis (2020)|doi.org/10.1186/s13059-020-02015-1
+CPTAC|NCI. Clinical Proteomic Tumor Analysis Consortium|proteomics.cancer.gov/programs/cptac
+DICOM|DICOM Standards Committee. Current edition of the standard|www.dicomstandard.org/current
+UNET|Isensee et al. nnU-Net for biomedical image segmentation (2021)|doi.org/10.1038/s41592-020-01008-z
+CLAM|Lu et al. Weakly supervised whole-slide classification (2021)|doi.org/10.1038/s41551-020-00682-w
+UNI|Chen et al. Toward a general-purpose model for pathology (2024)|doi.org/10.1038/s41591-024-02857-3
+OPENSLIDE|OpenSlide. Python interface and coordinate conventions|openslide.org/api/python/
+RAG|Lewis et al. Retrieval-augmented generation (2020)|arxiv.org/abs/2005.11401
+MEDQA|Singhal et al. Large language models encode clinical knowledge (2023)|doi.org/10.1038/s41586-023-06291-2
+NIST|NIST. Generative Artificial Intelligence Profile (2024)|doi.org/10.6028/NIST.AI.600-1
+CLIP|Radford et al. Learning visual models from natural language (2021)|proceedings.mlr.press/v139/radford21a.html
+CONCH|Lu et al. A visual-language foundation model for pathology (2024)|doi.org/10.1038/s41591-024-02856-4
+CHEMBL|EMBL-EBI. ChEMBL bioactivity database|www.ebi.ac.uk/chembl/
+MOLECULE|Wu et al. MoleculeNet benchmarking (2018)|doi.org/10.1039/C7SC02664A
+AF3|Abramson et al. AlphaFold 3 and biomolecular interactions (2024)|doi.org/10.1038/s41586-024-07487-w
+ICH|ICH. Efficacy guidelines, including E9 and the R1 addendum|www.ich.org/page/efficacy-guidelines
+FAERS|FDA. Drug adverse event data and limitations|open.fda.gov/apis/drug/event/
+CONSORT|Liu et al. CONSORT-AI trial reporting extension (2020)|doi.org/10.1038/s41591-020-1034-x
+ONCO|Memorial Sloan Kettering. OncoKB precision oncology knowledge base|www.oncokb.org/
+FDA|FDA. Clinical Decision Support Software guidance|www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software
+AAPM|AAPM. Task Group reports, including TG-132 on image registration|www.aapm.org/pubs/reports/
+CIBMTR|CIBMTR. Transplant and cellular therapy research|cibmtr.org/
+ASTCT|Lee et al. ASTCT consensus grading for immune effector toxicities (2019)|doi.org/10.1016/j.bbmt.2018.12.758
+CTG|National Library of Medicine. ClinicalTrials.gov API|clinicaltrials.gov/data-api/about-api
+TRIAL|Jin et al. Matching patients to trials with TrialGPT (2024)|doi.org/10.1038/s41467-024-53081-z
+TARGET|Hernán and Robins. Emulating a target trial (2016)|doi.org/10.1093/aje/kwv254
+PRO|NCI. Patient-Reported Outcomes version of CTCAE|healthcaredelivery.cancer.gov/pro-ctcae/
+NCI|NCI. Office of Cancer Survivorship|cancercontrol.cancer.gov/ocs
+WCAG|W3C. Web Content Accessibility Guidelines 2.2|www.w3.org/TR/WCAG22/
+AWS|AWS. Security best practices for Amazon S3|docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html
+SM|AWS. SageMaker CreateTransformJob API reference|docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTransformJob.html
+HEALTH|AWS. HealthImaging developer guide|docs.aws.amazon.com/healthimaging/latest/devguide/what-is.html
+AZFHIR|Microsoft. Azure Health Data Services|learn.microsoft.com/en-us/azure/healthcare-apis/
+AZML|Microsoft. Azure Machine Learning command job schema|learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-job-command
+AZNET|Microsoft. Azure Private Link documentation|learn.microsoft.com/en-us/azure/private-link/
+GCP|Google Cloud. Cloud Healthcare API documentation|cloud.google.com/healthcare-api/docs
+BQ|Google Cloud. BigQuery cost optimization|cloud.google.com/bigquery/docs/best-practices-costs
+VERTEX|Google Cloud. Vertex AI pipelines|cloud.google.com/vertex-ai/docs/pipelines/introduction
+FED|McMahan et al. Federated averaging (2017)|proceedings.mlr.press/v54/mcmahan17a.html
+DP|Dwork and Roth. Algorithmic foundations of differential privacy (2014)|doi.org/10.1561/0400000042
+HHS|HHS. HIPAA de-identification guidance|www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html
+SCGPT|Cui et al. scGPT foundation model for single-cell biology (2024)|doi.org/10.1038/s41592-024-02201-0
+MEDGEM|Google Health AI Developer Foundations. MedGemma model documentation|developers.google.com/health-ai-developer-foundations/medgemma
+LORA|Hu et al. Low-rank adaptation of large language models (2021)|arxiv.org/abs/2106.09685
+SPIRIT|Rivera et al. SPIRIT-AI trial protocol extension (2020)|doi.org/10.1038/s41591-020-1037-7
+GMLP|IMDRF. Good machine learning practice for medical devices|www.imdrf.org/
