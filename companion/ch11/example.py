@@ -6,6 +6,10 @@ docs = {
 
 
 def evidence(patient, hour, doc, start, end, quote):
+    if doc not in docs or not isinstance(quote, str):
+        return False
+    if not quote.strip():
+        return False
     owner, release, text = docs[doc]
     return (owner == patient and release <= hour
             and 0 <= start < end <= len(text)

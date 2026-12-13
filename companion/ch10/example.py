@@ -2,8 +2,10 @@ import numpy as np
 
 
 def pool(h, scores):
-    if not len(h):
-        raise ValueError("empty slide")
+    if h.ndim != 2 or not h.size or scores.shape != (len(h),):
+        raise ValueError("check bag and scores")
+    if not np.isfinite(scores).all() or not np.isfinite(h).all():
+        raise ValueError("nonfinite tile data")
     a = np.exp(scores - np.max(scores))
     a /= a.sum()
     return a @ h, a

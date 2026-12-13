@@ -30,3 +30,10 @@ for _ in range(2000):
     diff.append(outcome[candidate].sum() - outcome[reference].sum())
 print("5th, median and 95th percentiles over shared random tie orders")
 print(np.quantile(diff, [.05, .5, .95]))
+
+# Ask how many unrecorded events could erase the comparison.
+b_size, b_events = tab["baseline only"]
+margin = tab["candidate only"][1] - b_events
+available = b_size - b_events
+print("baseline-only apparent negatives", available, "required for tie", margin)
+assert available > margin > 0

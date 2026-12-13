@@ -3,6 +3,7 @@ import math
 import random
 import re
 from figures import figure
+from evidence import read_evidence
 import os
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -66,7 +67,9 @@ for f in sorted(ms.glob("[0-9][0-9].md")):
     chapters[int(f.stem)] = (title[2:], *[s.strip() for s in main.split("\n---\n")],
                              [refnum[k] for k in refs.split(",")])
 assert set(refnum.values()) == {i for *_, refs in chapters.values() for i in refs} | {refnum["SCORE"]}
-ref_pages=math.ceil(len(sources)/11)
+evidence = read_evidence(sources)
+per_page = 8
+ref_pages=math.ceil(len(sources)/per_page)
 plates = {}
 for article in (ms/"figures.md").read_text().strip().split("\n@@\n"):
     header, description, first, second = article.splitlines()
@@ -295,14 +298,14 @@ def cover():
         dot(*p,3.4,mint)
     rect(0,618,W,66,navy)
     rect(L,41,30,4,orange)
-    label(87,37,"GRADUATE TEXTBOOK     /     SECOND EDITION",10,"B",mint)
+    label(87,37,"GRADUATE TEXTBOOK     /     REVISED SECOND EDITION",10,"B",mint)
     label(L,75,"AI for Cancer",50,"X",white,limit=width)
     label(L,134,"Research and",50,"X",white,limit=width)
     label(L,193,"Clinical Care",50,"X",white,limit=width)
     label(L,262,"From molecular data to clinical decisions",17,"S",mint)
     line(L,630,R,630,"#49707A")
     label(L,647,"26 CHAPTERS     /     PYTHON + JUPYTER",10,"B",white)
-    label(R,647,"02",10,"B",orange,"right")
+    label(R,647,"02.1",10,"B",orange,"right")
 cover()
 def essay(key, title, body, running, tag, level=1):
     begin(key,title,running,level)
@@ -310,7 +313,13 @@ def essay(key, title, body, running, tag, level=1):
     y=heading(title,77)
     fit(body,y,630,11.2)
 for j,(name,body) in enumerate(preface):
-    essay("preface" if j==0 else f"preface{j}",name,body,"Second edition","Graduate textbook",int(j>0))
+    essay("preface" if j==0 else f"preface{j}",name,body,"Revised second edition","Graduate textbook",int(j>0))
+    if name == "How to audit a claim":
+        evidence_guide = f"preface{j}"
+        for x,caption,file in [(L, "Review and corrections", "REVIEW.md"),
+                               (L+202, "Source-by-source evidence", "REFERENCES.md")]:
+            label(x,608,caption,9.9,"B",teal)
+            link(url+"/blob/main/"+file,x,604,182,20)
 for j,(start,end) in enumerate([(1,13),(13,27)]):
     begin(["toc","toc2"][j],"Contents "+str(j+1),"Contents   /   "+str(j+1)+" of 2")
     y=heading("Contents")
@@ -423,8 +432,10 @@ for i,(title,one,two,lab,refs) in chapters.items():
         y=para(content[0],y,10.4,15)+11
         code=(folder/filename).read_text()
         if code.startswith("# "):code=code.split("\n",1)[1]
+        if filename == "recipe_brier.py":
+            code = code.split("terms = contributions")[0].rstrip()
         if i==26 and not j:code=code.split('print("capture')[0]+'print(compare(3))'
-        y=codeblock(code,y,270 if i in (3,8,9,12) else 330)
+        y=codeblock(code,y,{3:270,5:313,8:270,9:278,12:270}.get(i,330))
         fit(content[1]+"\n> "+content[2],y,626,10.7)
     if i == 26:
         name,body=detail[i][-1]
@@ -454,17 +465,23 @@ for j in range(ref_pages):
     begin("sources" if not j else "sources"+str(j),"Sources "+str(j+1),
           f"Reference   /   Reading list   /   {j+1} of {ref_pages}")
     y=heading("Sources and further reading")
-    for k,(key,name,source) in enumerate(sources[j*11:j*11+11]):
+    label(L,y,"Select a status for the evidence record or a title for the reading.",9.4,"S",grey)
+    y+=24
+    for key,name,source in sources[j*per_page:(j+1)*per_page]:
         idx=refnum[key]
         pdf.bookmarkPage("ref"+str(idx))
         line(L,y,R,y)
-        label(L,y+9,f"[{idx}]",9.1,"B",copper)
-        label(L+31,y+8,name,9.9,"B",ink,limit=width-32)
-        label(L+31,y+24,source,8.8,"S",teal,limit=width-32)
-        link("https://"+source,L,y,width,42)
-        y+=48
-    if j==ref_pages-1:
-        para("Links identify publications and official documentation. Service features, terms and guidance can change. Check the current edition before making operational decisions.",y+7,10,15)
+        label(L,y+9,f"[{idx}]",10,"B",copper)
+        label(L,y+28,evidence[key],8.6,"B",teal)
+        link(url+"/blob/main/REFERENCES.md#ref-"+key.lower(),L,y,52,54)
+        end=para(name,y+6,9.6,12.5,L+55,width-55,"B",ink)
+        assert end<=y+33,(key,end-y)
+        shown = source if sw(source,"S",8.6) <= width-55 else source.split("/")[0]+"   /   Open reading"
+        label(L+55,y+36,shown,8.6,"S",teal)
+        link("https://"+source,L+55,y,width-55,52)
+        y+=60
+    label(L,608,"HOW TO READ THE EVIDENCE LABELS    /    PREFACE",8.4,"B",teal)
+    link(evidence_guide,L,604,258,19)
 for j in range(2):
     begin("index" if not j else "index2","Subject index "+str(j+1),
           f"Reference   /   Index   /   {j+1} of 2")

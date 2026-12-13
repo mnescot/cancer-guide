@@ -2,10 +2,12 @@
 def job_spec(asset, environment, compute):
     return {
         "type": "command", "code": ".",
-        "command": "python score.py --data ${{inputs.data}} --out ${{outputs.result}}",
+        "command": ("python score.py --data ${{inputs.data}} "
+                    "--out ${{outputs.result}}"),
         "compute": "azureml:" + compute,
         "environment": "azureml:" + environment,
-        "inputs": {"data": {"type": "uri_folder", "path": "azureml:" + asset,
+        "inputs": {"data": {"type": "uri_folder",
+                            "path": "azureml:" + asset,
                             "mode": "ro_mount"}},
         "outputs": {"result": {"type": "uri_folder", "mode": "upload"}},
         "identity": {"type": "managed"},

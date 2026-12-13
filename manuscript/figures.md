@@ -28,9 +28,9 @@ Dashed outlines give the two reference regions. Filled areas identify foreground
 The middle prediction has greater pooled Dice even though it entirely misses the smaller square. In the last panel, 200 units are missing from the larger region but the smaller one is recovered. The clinical question determines whether precise burden estimation or finding each separate focus matters more.
 Imagine the smaller region has newly appeared. A reader inspecting only the pooled score might choose a model that systematically fails the very change the service hopes to detect. Extend the example with an isolated false-positive component and calculate both Dice and the number of false marks a reader must dismiss.
 @@
-10|Sampling sets a ceiling on detection
+10|Will the sampled tiles include the focus?
 The slide contains 10,000 eligible tiles. Curves give exact probabilities of drawing no annotated tile under uniform sampling without replacement.
-After m draws that all missed, the conditional probability of missing once more is one minus K divided by the number of remaining tiles. Multiplying these conditional probabilities avoids evaluating enormous binomial coefficients. The scarce five-tile focus remains easy to miss even after a thousand draws.
+After m draws that all missed, the conditional miss probability on the next draw is 1 - K/(10,000 - m), where K counts annotated tiles. Multiplying these conditional probabilities avoids evaluating enormous binomial coefficients. The scarce five-tile focus remains easy to miss even after a thousand draws.
 A claim of nearly perfect detection at small budgets would merit inspection of the sampling strategy and additional cues. The plotted probability limits direct observation of the marked focus under this sampling law. It does not bound classification based on information elsewhere on the slide.
 @@
 12|What temperature changes

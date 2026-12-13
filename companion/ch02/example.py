@@ -10,10 +10,12 @@ rows = [
 def snapshot(t):
     seen = {}
     for key, event, release, value, rev in rows:
-        if max(event, release) <= t:
-            if (release, rev) > seen.get(key, (-1, -1))[:2]:
-                seen[key] = release, rev, value
-    return {k: v[2] for k, v in seen.items() if v[2] is not None}
+        if release > t:
+            continue
+        if key not in seen or (release, rev) > seen[key][:2]:
+            seen[key] = release, rev, event, value
+    return {k: v for k, (_, _, e, v) in seen.items()
+            if e <= t and v is not None}
 
 
 print(snapshot(5), snapshot(8))

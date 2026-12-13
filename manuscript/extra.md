@@ -1,9 +1,9 @@
 02|A point-in-time join in SQL|recipe_sql.py
-The classroom table represents one episode and one source. In a multi-site query, extend the partition key with site, episode and snapshot ID. Use bound parameters, validate unique revisions at ingestion and maintain an index on the episode key and release time. Retain the unfiltered provenance in a controlled table.
+The classroom table represents one episode and one source. In a multi-site query, partition by site, stable source key and snapshot ID. Resolve revisable episode links afterward. Use bound parameters, validate unique revisions at ingestion and maintain an index on the episode key and release time. Retain the unfiltered provenance in a controlled table.
 %%
-An important test is equivalence across implementations. The notebook first reverses message order and then runs this SQL against an in-memory database. Testing every hour includes the moment of withdrawal, the correction and empty history. A production replay should also include duplicate source keys, timezone changes and access delays.
+An important test is equivalence across implementations. The notebook first reverses message order and then runs this SQL against an in-memory database. The added z record moves to hour nine in a correction released at seven. At eight, neither version is eligible. Filtering on event time first would restore the obsolete value. A production replay should also include duplicate source keys, timezone changes and access delays.
 %%
-If event time can itself be corrected, choose the latest released revision before testing corrected event time. Otherwise the older timestamp can accidentally keep a now-ineligible observation visible.
+Test two messages with the same release time. What should happen if both claim the same revision yet disagree about the value?
 @@
 10|Differentiate the tile weights|recipe_attention.py
 For a squared loss on the pooled vector z, the derivative with respect to tile score i is its normalized weight times the inner product of (h_i - z) and (z - target). Increasing one logit redistributes weight over every tile. The gradient must therefore account for the current pooled value.
@@ -20,9 +20,9 @@ Here the caller is assumed to have permission to request a particular record. A 
 Replace the query with a synonym absent from the text. An empty result can motivate semantic retrieval. Add a reviewed synonym set as a cheaper comparator before adopting a large encoder.
 @@
 21|Shape a batch request|recipe_batch.py
-The following mapping illustrates arguments for the SageMaker CreateTransformJob operation. It assumes a registered model whose container accepts one headerless CSV record per line and returns compatible line-oriented predictions. The names are placeholders. No cloud call is made.
+The following mapping illustrates arguments for the SageMaker CreateTransformJob operation. It assumes a SageMaker model whose container accepts one headerless CSV record per line and returns compatible line-oriented predictions. The names are placeholders. No cloud call is made.
 %%
-An S3 prefix selects objects whose membership can change. Before execution, materialize a closed, write-protected prefix from verified source versions. Check that input and output paths cannot overlap, including nested prefixes. Use a job name unique per attempt and reconcile each result with its input shard and record order.
+An S3 prefix selects objects whose membership can change. Before execution, materialize a closed, write-protected prefix from verified source versions. The lab checks nested prefixes under a restricted naming convention. Use a job name unique per attempt and reconcile each result with its input shard and record order.
 %%
 An actual job also needs reviewed execution permissions, key access, region-specific capacity, logging controls and a cleanup policy. Validate the payload against the installed SDK and test only with synthetic fixtures first.
 @@
@@ -88,3 +88,10 @@ Generate unit vectors in two coordinate systems related by a hidden rotation and
 All 32 withheld pairs are recovered at rank one in this deliberately simple example. The last batch supplies its own candidate pool. A larger pool or more noise makes nearest-neighbor retrieval harder.
 %%
 Shuffle the training correspondences while preserving the test pairs. Genuine alignment should fail when the cross-modal signal disappears.
+@@
+05|Check a competing-risk score|recipe_brier.py
+Use the lab estimator. This example rejects censoring exactly at the horizon and requires positive censoring support.
+%%
+Run contributions(rows, 3, .2) and divide the sum by five. The notebook checks the result against 0.34.
+%%
+Try a risk of 0.5. Why does a competing death still contribute?

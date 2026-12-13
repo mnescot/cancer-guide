@@ -3,11 +3,15 @@ def status(expected, received, ages, events):
         return "inspect feed"
     if len(ages) != received or len(events) != received:
         return "inspect join"
+    if any(type(a) is not int or a < 0 for a in ages):
+        return "inspect clock"
     mature = [e for age, e in zip(ages, events) if age >= 9]
     if not mature:
         return "pending"
     if any(e is None for e in mature):
         return "incomplete outcomes"
+    if any(e not in (0, 1) for e in mature):
+        return "invalid outcome"
     return sum(mature) / len(mature)
 
 

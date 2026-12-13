@@ -8,6 +8,7 @@ def release(x):
     return (x.get("asset") == "cohort:8"
             and x.get("schema") == "v3"
             and x.get("approved") is True
+            and isinstance(x.get("image"), str)
             and bool(re.fullmatch("sha256:[0-9a-f]{64}",
                                   x.get("image", "")))
             and x.get("rollback") == "risk:6")

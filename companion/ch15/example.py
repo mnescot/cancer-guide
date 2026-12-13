@@ -7,7 +7,9 @@ records = [
 
 
 def retrieve(c, records):
-    if not all(c.get(k) for k in ("disease", "marker")):
+    if not c.get("disease") or not c.get("marker"):
+        return None
+    if type(c.get("period")) is not int:
         return None
     return [key for key, disease, marker, begin, end in records
             if c["disease"] == disease and c["marker"] == marker

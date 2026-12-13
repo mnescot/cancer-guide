@@ -2,6 +2,8 @@
 
 [Textbook](AI-for-Cancer-Research-and-Clinical-Care.pdf) · [Lab installation and chapter directory](README.md) · [Project, examination and suggested solutions](manuscript/course.md)
 
+For journal club, start with the [source review](REFERENCES.md). Distinguish papers from software and author summaries. Choose one outstanding question from the [chapter review](REVIEW.md) and locate the original methods or standard before presenting a conclusion.
+
 ## Learning outcomes
 
 By the end of the course, students should be able to reconstruct a time-valid oncology cohort, justify an independent unit of evaluation, derive a relevant loss or probability model, distinguish an association from an intervention effect, design a reproducible computing workflow, and defend a go, revise or stop decision using quantitative and clinical evidence.

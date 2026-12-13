@@ -1,7 +1,7 @@
 ## Introduction
 On Monday morning a woman returns to a community hospital after treatment for colorectal cancer at a referral center. She had called the referral center over the weekend, but the note about that call will arrive on Tuesday. Her visit to the community hospital will appear only after a monthly exchange. A retrospective extract assembled in June puts the call before the visit. To a model trained in June, the call seems an excellent predictor.
 
-Now move the clock back to Monday. The referral center sees neither the call nor the visit. A model can assign a risk on the basis of previous care, yet it cannot know that the event it is trying to predict has already happened. On Tuesday an apparently timely alert would in fact be stale. If the community hospital does not participate in the exchange, the example might enter the training set as a negative.
+Now move the clock back to Monday. The scoring service at the referral center sees neither the call nor the visit. A model can assign a risk on the basis of previous care, yet it cannot know that the event it is trying to predict has already happened. On Tuesday an apparently timely alert would in fact be stale. If the community hospital does not participate in the exchange, the example might enter the training set as a negative.
 
 This one story contains three learning problems. We might try to reconstruct missing clinical information, predict a future event or improve outcomes by changing a service. Their inputs overlap. Their evidence requirements diverge almost immediately.
 
@@ -79,4 +79,4 @@ Read the output as two proposed two-person lists and two expected reductions in 
 
 In each chapter, distinguish the initial example, the extension that reuses its variables and any additional implementation. The notebooks run from top to bottom. Attempt the graduate problem before scrolling to its solution. For each original investigation, change one assumption, predict what should happen and explain any difference from that prediction.
 
-Numbers in square brackets identify readings. Select one to open its entry in the bibliography, then follow the entry to the publication or documentation. The chapter's laboratory page links to its notebook. The subject index points to chapter openings, and the PDF outline exposes individual topics. The following pages offer two other entry points through the material, organized by institutions and by disease services.
+Numbers in square brackets identify readings. Select one to open its entry in the bibliography, then follow the title to the reading or the status to the review record. The chapter's laboratory page links to its notebook. The subject index points to chapter openings, and the PDF outline exposes individual topics. The following pages offer two other entry points through the material, organized by institutions and by disease services.

@@ -1,5 +1,5 @@
 07|What does a cell foundation model learn?
-A model such as scGPT learns from large expression collections using gene identities and expression information. A cell lacks the natural word order of a sentence. The choice of vocabulary, ordering, binning and masking determines which comparisons the model can make. A gene absent from its vocabulary cannot contribute directly, even if that feature matters in a rare cancer.
+A model such as scGPT [SCGPT] learns from large expression collections using gene identities and expression information. A cell lacks the natural word order of a sentence. The choice of vocabulary, ordering, binning and masking determines which comparisons the model can make. A gene absent from its vocabulary cannot contribute directly, even if that feature matters in a rare cancer.
 ## A controlled transfer experiment
 Start with a reviewed cell annotation task. Hold out an entire center with all its donors. Fit a regularized classifier on training-set principal components. Then fit the same classifier on frozen cell embeddings with the same tuning budget. Add a third model using library size, instrument and other technical information only. Compare macro-averaged recall, per-donor errors and abstention on unseen classes.
 Evaluate donor-level effects, too. A model can transfer a broad cell identity across laboratories while removing clinically interesting differences within that identity. Compare pseudobulk contrasts before and after selecting cells by transferred labels. Review whether disagreement concentrates among low-depth cells or a specific site. A high cell-level score can coexist with strongly biased donor summaries.
@@ -18,7 +18,7 @@ Record the exact model revision, prompt type, coordinate system and image transf
 > Compare assisted and unassisted final work products under a realistic time budget. Report the rate of starting over alongside any average time saved.
 @@
 12|From a model to an evidence assistant
-Open-weight medical models such as MedGemma allow teams to study local inference and multimodal tasks. Check the model card for the exact checkpoint. Supported inputs, training sources, usage terms and intended evaluations vary by release. Local hosting still needs an authorization boundary, patch management and a record of which checkpoint produced each draft.
+The original MedGemma release [MEDGEM] included a multimodal 4B model and a text-only 27B model. Check the model card for the exact checkpoint. Supported inputs, training sources, usage terms and intended evaluations vary by release. Local hosting still needs an authorization boundary, patch management and a record of which checkpoint produced each draft.
 ## Budget memory before choosing hardware
 At two bytes per parameter, four billion parameters require about eight billion bytes for weights alone. Ideal four-bit packing brings this component to about two billion bytes before scales, metadata and runtime overhead. Image tokens, cached attention keys and values, concurrent requests and temporary tensors also occupy memory. Profile the longest permitted request under concurrency. Quantization can change behavior on rare codes and numbers.
 ## Keep the execution graph bounded
@@ -37,7 +37,7 @@ Synthetic control arms in single-arm studies require careful assessment of calen
 > Label forecast accuracy and causal validity as separate entries in the study report. Evidence for the first cannot fill an empty entry for the second.
 @@
 18|Write the protocol before fitting
-Consider a trial of an AI-assisted navigation service. The intervention includes a queue, interface, staffing model, fallback rule and training session. Testing only the ranking function would miss changes in how staff contact patients. Use SPIRIT-AI to plan the protocol and CONSORT-AI to guide reporting when applicable.
+Consider a trial of an AI-assisted navigation service. The intervention includes a queue, interface, staffing model, fallback rule and training session. Testing only the ranking function would miss changes in how staff contact patients. Consult SPIRIT-AI [SPIRIT] for protocols and CONSORT-AI [CONSORT] for trial reports where applicable.
 ## Choose the randomization unit
 When staff share a work queue, exposure to suggestions for one patient can change how other patients are handled. Randomizing teams or sites can reduce this contamination. Precision then depends heavily on the number of independent clusters. For equal cluster size m and intracluster correlation r, the familiar design effect 1 + (m - 1)r roughly inflates an individually randomized sample-size requirement.
 With 20 episodes per team and r = 0.05, this approximation gives 1.95. It neglects unequal sizes, few-cluster corrections, repeated people and attrition. A trial statistician should model the actual design. If rollout is staggered, calendar trends and staffing changes must be separated from intervention timing.

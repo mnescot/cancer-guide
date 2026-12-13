@@ -15,7 +15,7 @@ Manifest|A machine-readable inventory of the inputs, versions and checksums asso
 OMOP|Observational Medical Outcomes Partnership. Its common data model standardizes the structure of observational health data.
 Positivity|The causal assumption that each compared strategy has a nonzero chance within relevant covariate histories.
 Precision|The fraction of positive predictions that are true positives. Also called positive predictive value for a binary task.
-Pseudobulk|An aggregate expression profile formed from cells in a biological sample, often grouped further by cell type.
+Pseudobulk|An aggregate expression profile formed from cells in a biological sample, retaining donor, cell type and condition as required by the design.
 Recall|The fraction of target items found. In binary classification of disease this corresponds to sensitivity.
 Risk set|People observed and still eligible to experience the event immediately before a given time.
 Transportability|The extent to which an inference made in one setting can be justified for a different target setting.

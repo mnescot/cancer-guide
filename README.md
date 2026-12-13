@@ -4,15 +4,21 @@
 
 <a href="AI-for-Cancer-Research-and-Clinical-Care.pdf"><img src="manuscript/cover.png" alt="Book cover with a stylized tissue section and cell network" width="226" align="right"></a>
 
-**Second edition · Graduate textbook · 248 pages · 26 chapters and labs**
+**Revised second edition · Graduate textbook · 279 pages · 26 chapters and labs**
 
 Which three people should a nurse review when ten are flagged? How does a missing molecular assay change a prediction? Why can a model score well on a new slide yet fail at a new hospital?
 
-This textbook pairs oncology questions with executable experiments for clinicians, analysts, computational researchers and developers. A new preface and introduction lead into 26 expanded chapters with mathematical derivations, worked cases, quantitative figures and problems with solutions. The book includes 76 references, a glossary and a linked subject index.
+This textbook pairs oncology questions with executable experiments for clinicians, analysts, computational researchers and developers. Each chapter includes a worked investigation of a choice that changes the conclusions, along with mathematical derivations, code, a graduate problem and its solution. The book includes 78 readings, a glossary and a linked subject index.
 
 The final project trains a model on simulated discharges, compares two daily queues under a fixed capacity, bootstraps paired differences and measures the consequences of missing data. The distinction between finding events and preventing them runs throughout the book.
 
 <br clear="right">
+
+## Review and corrections
+
+The [chapter review](REVIEW.md) explains the corrections, new material and remaining research questions. The [evidence record](REFERENCES.md) links each reading to the source material actually inspected. The PDF includes the same status labels.
+
+Primary-source verification is incomplete. Relevant methods were checked in two original papers. Other entries identify 27 technical sources, 14 author records, 17 related sources and 18 pending checks. Verify clinical claims and guidance against current original publications before relying on them.
 
 ## Study or teach the course
 
@@ -112,11 +118,13 @@ The PDF is composed from the Markdown chapter files, the extended essays, the Py
 python -m pip install -r requirements-dev.txt
 python tools/check.py
 python tools/check_results.py
+python tools/check_review.py
+python tools/evidence.py
 python tools/book.py
 python tools/verify_pdf.py
 ```
 
-After changing the lab sources, run `python tools/check.py --generate` to regenerate and execute the notebooks. Without that flag it compares them with their sources and executes them in fresh kernels. The results check independently recomputes selected quantities from all 26 chapters. The PDF check renders every page, checks glyphs, internal targets, contents and notebook paths, and checks external URL structure. It does not contact external sources.
+After changing the lab sources, run `python tools/check.py --generate` to regenerate and execute the notebooks. Without that flag it compares them with their sources and executes them in fresh kernels. The results check independently recomputes selected quantities from all 26 chapters. The review tests cover invalid inputs and revised worked examples. The evidence check reconciles all reading keys, statuses and bibliography destinations. The PDF check renders every page, checks glyphs, internal targets, contents and notebook paths, and checks external URL structure. It does not contact external sources.
 
 ## Scope and limitations
 

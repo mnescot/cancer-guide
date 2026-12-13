@@ -6,6 +6,8 @@ scores = np.array([[.1, .3], [.8, np.nan],
 
 
 def combine(x):
+    if np.any((x < 0) | (x > 1)):
+        raise ValueError("expected probabilities or NaN")
     n = np.isfinite(x).sum(axis=1)
     return np.divide(np.nansum(x, axis=1), n,
                      where=n > 0, out=np.full(len(x), np.nan))

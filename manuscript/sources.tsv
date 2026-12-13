@@ -6,31 +6,31 @@ MCode|HL7. Minimal Common Oncology Data Elements implementation guide|hl7.org/fh
 SK|scikit-learn. Cross-validation and grouped data|scikit-learn.org/stable/modules/cross_validation.html
 MONAI|Project MONAI. Medical imaging framework and transforms|docs.monai.io/en/stable/
 TORCH|PyTorch. Autograd mechanics and evaluation mode|docs.pytorch.org/docs/stable/notes/autograd.html
-DCA|Vickers and Elkin. Decision curve analysis (2006)|doi.org/10.1177/0272989X06295361
-MIRAI|Yala et al. Mammography-based breast cancer risk prediction (2021)|doi.org/10.1126/scitranslmed.aba4373
+DCA|Vickers and Elkin. Decision curve analysis: a novel method for evaluating prediction models (2006)|doi.org/10.1177/0272989X06295361
+MIRAI|Yala et al. Toward robust mammography-based models for breast cancer risk (2021)|doi.org/10.1126/scitranslmed.aba4373
 SURV|scikit-survival. Evaluating survival models|scikit-survival.readthedocs.io/en/stable/user_guide/evaluating-survival-models.html
 AJ|Austin et al. Introduction to competing risks (2016)|doi.org/10.1161/CIRCULATIONAHA.115.017719
 GDC|National Cancer Institute. Genomic Data Commons documentation|docs.gdc.cancer.gov/
 CLINVAR|NCBI. ClinVar archive and interpretation resources|www.ncbi.nlm.nih.gov/clinvar/
 AMP|Li et al. Standards for somatic variant reporting in cancer (2017)|doi.org/10.1016/j.jmoldx.2016.10.002
-SCAN|Wolf et al. SCANPY for single-cell gene expression data (2018)|doi.org/10.1186/s13059-017-1382-0
-SQUID|Palla et al. Squidpy for spatial molecular data (2022)|doi.org/10.1038/s41592-021-01358-2
+SCAN|Wolf et al. SCANPY: large-scale single-cell gene expression data analysis (2018)|doi.org/10.1186/s13059-017-1382-0
+SQUID|Palla et al. Squidpy: a scalable framework for spatial omics analysis (2022)|doi.org/10.1038/s41592-021-01358-2
 PSEUDO|Squair et al. False discoveries in single-cell expression studies (2021)|doi.org/10.1038/s41467-021-25960-2
-MOFA|Argelaguet et al. MOFA+ multi-modal factor analysis (2020)|doi.org/10.1186/s13059-020-02015-1
+MOFA|Argelaguet et al. MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data (2020)|doi.org/10.1186/s13059-020-02015-1
 CPTAC|NCI. Clinical Proteomic Tumor Analysis Consortium|proteomics.cancer.gov/programs/cptac
 DICOM|DICOM Standards Committee. Current edition of the standard|www.dicomstandard.org/current
-UNET|Isensee et al. nnU-Net for biomedical image segmentation (2021)|doi.org/10.1038/s41592-020-01008-z
-CLAM|Lu et al. Weakly supervised whole-slide classification (2021)|doi.org/10.1038/s41551-020-00682-w
-UNI|Chen et al. Toward a general-purpose model for pathology (2024)|doi.org/10.1038/s41591-024-02857-3
+UNET|Isensee et al. nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation (2021)|doi.org/10.1038/s41592-020-01008-z
+CLAM|Lu et al. Data-efficient and weakly supervised computational pathology on whole-slide images (2021)|doi.org/10.1038/s41551-020-00682-w
+UNI|Chen et al. Towards a general-purpose foundation model for computational pathology (2024)|doi.org/10.1038/s41591-024-02857-3
 OPENSLIDE|OpenSlide. Python interface and coordinate conventions|openslide.org/api/python/
-RAG|Lewis et al. Retrieval-augmented generation (2020)|arxiv.org/abs/2005.11401
+RAG|Lewis et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)|arxiv.org/abs/2005.11401
 MEDQA|Singhal et al. Large language models encode clinical knowledge (2023)|doi.org/10.1038/s41586-023-06291-2
 NIST|NIST. Generative Artificial Intelligence Profile (2024)|doi.org/10.6028/NIST.AI.600-1
-CLIP|Radford et al. Learning visual models from natural language (2021)|proceedings.mlr.press/v139/radford21a.html
-CONCH|Lu et al. A visual-language foundation model for pathology (2024)|doi.org/10.1038/s41591-024-02856-4
+CLIP|Radford et al. Learning Transferable Visual Models From Natural Language Supervision (2021)|proceedings.mlr.press/v139/radford21a.html
+CONCH|Lu et al. A visual-language foundation model for computational pathology (2024)|doi.org/10.1038/s41591-024-02856-4
 CHEMBL|EMBL-EBI. ChEMBL bioactivity database|www.ebi.ac.uk/chembl/
 MOLECULE|Wu et al. MoleculeNet benchmarking (2018)|doi.org/10.1039/C7SC02664A
-AF3|Abramson et al. AlphaFold 3 and biomolecular interactions (2024)|doi.org/10.1038/s41586-024-07487-w
+AF3|Abramson et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3 (2024)|doi.org/10.1038/s41586-024-07487-w
 ICH|ICH. Efficacy guidelines, including E9 and the R1 addendum|www.ich.org/page/efficacy-guidelines
 FAERS|FDA. Drug adverse event data and limitations|open.fda.gov/apis/drug/event/
 CONSORT|Liu et al. CONSORT-AI trial reporting extension (2020)|doi.org/10.1038/s41591-020-1034-x
@@ -40,7 +40,7 @@ AAPM|AAPM. Task Group reports, including TG-132 on image registration|www.aapm.o
 CIBMTR|CIBMTR. Transplant and cellular therapy research|cibmtr.org/
 ASTCT|Lee et al. ASTCT consensus grading for immune effector toxicities (2019)|doi.org/10.1016/j.bbmt.2018.12.758
 CTG|National Library of Medicine. ClinicalTrials.gov API|clinicaltrials.gov/data-api/about-api
-TRIAL|Jin et al. Matching patients to trials with TrialGPT (2024)|doi.org/10.1038/s41467-024-53081-z
+TRIAL|Jin et al. Matching patients to clinical trials with large language models (2024)|doi.org/10.1038/s41467-024-53081-z
 TARGET|Hernán and Robins. Emulating a target trial (2016)|doi.org/10.1093/aje/kwv254
 PRO|NCI. Patient-Reported Outcomes version of CTCAE|healthcaredelivery.cancer.gov/pro-ctcae/
 NCI|NCI. Office of Cancer Survivorship|cancercontrol.cancer.gov/ocs
@@ -54,17 +54,17 @@ AZNET|Microsoft. Azure Private Link documentation|learn.microsoft.com/en-us/azur
 GCP|Google Cloud. Cloud Healthcare API documentation|cloud.google.com/healthcare-api/docs
 BQ|Google Cloud. BigQuery cost optimization|cloud.google.com/bigquery/docs/best-practices-costs
 VERTEX|Google Cloud. Vertex AI pipelines|cloud.google.com/vertex-ai/docs/pipelines/introduction
-FED|McMahan et al. Federated averaging (2017)|proceedings.mlr.press/v54/mcmahan17a.html
+FED|McMahan et al. Communication-Efficient Learning of Deep Networks from Decentralized Data (2017)|proceedings.mlr.press/v54/mcmahan17a.html
 DP|Dwork and Roth. Algorithmic foundations of differential privacy (2014)|doi.org/10.1561/0400000042
 HHS|HHS. HIPAA de-identification guidance|www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html
 SCGPT|Cui et al. scGPT foundation model for single-cell biology (2024)|doi.org/10.1038/s41592-024-02201-0
 MEDGEM|Google Health AI Developer Foundations. MedGemma model documentation|developers.google.com/health-ai-developer-foundations/medgemma
-LORA|Hu et al. Low-rank adaptation of large language models (2021)|arxiv.org/abs/2106.09685
+LORA|Hu et al. LoRA: Low-Rank Adaptation of Large Language Models (2021 preprint)|arxiv.org/abs/2106.09685
 SPIRIT|Rivera et al. SPIRIT-AI trial protocol extension (2020)|doi.org/10.1038/s41591-020-1037-7
-GMLP|IMDRF. Good machine learning practice for medical devices|www.imdrf.org/
-SCORE|Gneiting and Raftery. Strictly proper scoring rules (2007)|doi.org/10.1198/016214506000001437
+GMLP|IMDRF. Good machine learning practice for medical devices (organization directory)|www.imdrf.org/
+SCORE|Gneiting and Raftery. Strictly Proper Scoring Rules, Prediction, and Estimation (2007)|doi.org/10.1198/016214506000001437
 CV|Varma and Simon. Bias in error estimation with cross-validation (2006)|doi.org/10.1186/1471-2105-7-91
-CAL|Van Calster et al. Calibration and predictive analytics (2019)|doi.org/10.1186/s12916-019-1466-7
+CAL|Van Calster et al. Calibration: the Achilles heel of predictive analytics (2019)|doi.org/10.1186/s12916-019-1466-7
 ELASTIC|Zou and Hastie. Regularization and selection via the elastic net (2005)|doi.org/10.1111/j.1467-9868.2005.00503.x
 STACK|Wolpert. Stacked generalization (1992)|doi.org/10.1016/S0893-6080(05)80023-1
 RRF|Cormack et al. Reciprocal rank fusion (2009)|doi.org/10.1145/1571941.1572114
@@ -73,4 +73,6 @@ EMULATION|Hernán and Robins. Causal Inference: What If (2020)|miguelhernan.org/
 MISSING|National Research Council. Missing data in clinical trials (2010)|doi.org/10.17226/12955
 WILSON|Wilson. Probable inference and the law of succession (1927)|doi.org/10.1080/01621459.1927.10502953
 AWSLOCK|AWS. Conditional write operations in DynamoDB|docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html
-BOOT|Efron and Tibshirani. An introduction to the bootstrap (1993)|doi.org/10.1201/9780429246593
+BOOT|Efron and Tibshirani. An Introduction to the Bootstrap (1993)|doi.org/10.1201/9780429246593
+CIF|Gerds et al. riskRegression source, Brier.competing.risks (CRAN mirror)|github.com/cran/riskRegression/blob/master/R/Brier.competing.risks.R
+FDR|SciPy. false_discovery_control, adjusted p-values and assumptions|docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html

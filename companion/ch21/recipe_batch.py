@@ -1,6 +1,11 @@
 # Assemble a SageMaker Batch Transform request offline for review.
 def transform_request(model_name, job_name, input_prefix, output_prefix):
-    if input_prefix.rstrip("/") == output_prefix.rstrip("/"):
+    # Contract uses canonical, slash-terminated S3 prefixes.
+    for path in (input_prefix, output_prefix):
+        if not (path.startswith("s3://") and path.endswith("/")):
+            raise ValueError("use canonical S3 prefixes")
+    if (input_prefix.startswith(output_prefix)
+            or output_prefix.startswith(input_prefix)):
         raise ValueError("isolate inputs and outputs")
     return dict(
         TransformJobName=job_name, ModelName=model_name,
