@@ -1,0 +1,53 @@
+# Structure of the book. tools/build_book.py reads this file.
+title = "AI for Cancer Research and Clinical Care"
+subtitle = "Methods, Platforms and Practice for Developers, Data Scientists and Clinicians"
+edition = "Third edition"
+front = ["preface.md", "introduction.md"]
+# "@solutions" is assembled from the "Solutions to selected exercises" section of every chapter.
+appendices = ["appendix-a-mathematics.md", "appendix-b-environment.md", "appendix-c-course.md",
+              "appendix-d-centers.md", "@solutions"]
+
+[[parts]]
+title = "Foundations"
+intro = "What cancer is, how it is treated, what machine learning can and cannot learn from the records of that care, and how to turn a clinical question into a study that can be built and checked."
+chapters = [1, 2, 3, 4, 5]
+
+[[parts]]
+title = "Risk, Screening and Time"
+intro = "The two statistical settings that dominate oncology: rare events, where most positive results are false alarms, and events that unfold over years, where many patients are still being followed when the analysis is run."
+chapters = [6, 7]
+
+[[parts]]
+title = "Molecular and Imaging Data"
+intro = "From the genome of a tumor to the pixels of a scan and a slide. Each chapter starts from how the measurement is made, because the measurement process decides which models are valid."
+chapters = [8, 9, 10, 11, 12]
+
+[[parts]]
+title = "Language and Multimodal Models"
+intro = "Large language models, retrieval, and models that learn from images and text together: how they work, how to ground their output in evidence, and how to evaluate them for clinical use."
+chapters = [13, 14]
+
+[[parts]]
+title = "Therapeutic Discovery and Development"
+intro = "Machine learning along the path from a biological hypothesis to an approved medicine, and the surveillance that continues after approval."
+chapters = [15, 16]
+
+[[parts]]
+title = "AI in Clinical Practice"
+intro = "Decision support at the tumor board, in the operating room and the radiation suite, on the hematology ward, in clinical trials and through survivorship, and the displays through which clinicians meet all of it."
+chapters = [17, 18, 19, 20, 21, 22]
+
+[[parts]]
+title = "Cloud Platforms, Privacy and Operations"
+intro = "Building the same governed workload on AWS, Azure and Google Cloud; learning across institutions without pooling records; and keeping a deployed model safe as the world around it changes."
+chapters = [23, 24, 25, 26, 27]
+
+[[parts]]
+title = "Capstone"
+intro = "One project from question to decision memo, using every part of the book."
+chapters = [28]
+
+[[parts]]
+title = "Working with an AI Research Workbench"
+intro = "How to do the work of this book with an agent that plans, codes, queries databases and keeps a record, using Claude Science as the example: what may enter it, how to direct it, and how to verify what it returns."
+chapters = [29]

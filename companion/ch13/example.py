@@ -1,20 +1,21 @@
-# candidate, family, score, previously reviewed label
-rows = [("a", "X", .99, 1), ("b", "X", .98, 1),
-        ("c", "X", .95, 1), ("d", "Y", .92, 0),
-        ("e", "Z", .84, 1), ("f", "W", .7, 0)]
+docs = {
+    "d1": ("P", 2, "Family history of condition Z."),
+    "d2": ("P", 5, "No evidence of condition Z."),
+    "d3": ("Q", 1, "Condition Z confirmed."),
+}
 
 
-def shortlist(rows, unique):
-    out, seen = [], set()
-    for row in sorted(rows, key=lambda x: -x[2]):
-        if unique and row[1] in seen:
-            continue
-        out.append(row)
-        seen.add(row[1])
-    return out[:3]
+def evidence(patient, hour, doc, start, end, quote):
+    if doc not in docs or not isinstance(quote, str):
+        return False
+    if not quote.strip():
+        return False
+    owner, release, text = docs[doc]
+    return (owner == patient and release <= hour
+            and 0 <= start < end <= len(text)
+            and text[start:end] == quote)
 
 
-for unique in (False, True):
-    top = shortlist(rows, unique)
-    print([x[0] for x in top], sum(x[3] for x in top))
-assert len({x[1] for x in shortlist(rows, True)}) == 3
+assert not evidence("P", 4, "d3", 0, 11, "Condition Z")
+assert not evidence("P", 4, "d2", 15, 26, "condition Z")
+print(evidence("P", 6, "d2", 15, 26, "condition Z"))

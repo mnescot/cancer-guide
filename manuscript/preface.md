@@ -1,33 +1,84 @@
-## Preface
-Consider a question about the fictional hospital at the center of this book. If the hospital already knows whom to call, why would it need a model? It takes most of a semester to give a satisfying answer. We have to understand what the hospital knows, what it has recorded, what it could change and what it owes people who will never appear in the training set.
+# Preface
 
-A developer might start with the latency of the records service. A statistician might ask which outcomes would have occurred without outreach. A clinician might wonder which caller speaks the patient's language. Each has found a condition under which the entire project could fail. Too often their answers end up in separate documents, reviewed at different times by people with different authority to act.
+Cancer care produces more data per patient than almost any other part of medicine: sequenced tumor genomes, gigapixel pathology slides, serial scans, years of laboratory values, thousands of pages of notes. Machine learning has become very good at finding patterns in exactly these kinds of data. It is natural to expect the combination to transform oncology, and in specific, well-studied places it has begun to. Yet most models that perform impressively in a publication are never used, and some that are used do not help. The gap between a good model and a useful one is the subject of this book.
 
-This book puts them in the same argument. Its central claim is that the meaning of an AI result depends on the process that produced its evidence and the decision that will consume it. A numerical example earns its place here when it changes what we would measure, build or conclude.
+That gap is rarely a matter of algorithms. It opens when a model is trained on information that would not have been available at the moment of decision; when the outcome it learned was a record of who was tested and not of who was ill; when it ranks patients accurately and no one has the capacity to act on the ranking; when it works at the hospital that built it and nowhere else. Closing the gap takes knowledge that is usually held by different people: clinicians who know what a decision involves, statisticians who know what a comparison can show, and engineers who know how to make a system behave the same way twice. This book is written for all three, and its aim is to give each enough of the others' knowledge to work on the same problem.
 
-That principle explains why a book about AI spends time on a withdrawn laboratory result, an ambiguous tissue specimen and a hospital that stops transmitting records. A larger model might represent each of those cases more fluently and still make the same mistake. We will need statistical models to recognize patterns, clinical knowledge to interpret them and engineering discipline to preserve those interpretations through change.
+## Who this book is for
 
-The recurring case is deliberately ordinary. Twelve people leave hospital and a team has time for three reviews. By the end of the book you will have a working model, a credible alternative policy and some uncomfortable evidence about the people both policies miss. You should also be able to explain why a prospective study remains necessary.
+We have four kinds of reader in mind.
 
-## Working across disciplines
-The course assumes comfort with conditional probability, basic linear algebra, introductory regression and reading Python. You should be able to interpret a confidence interval, multiply a matrix by a vector and explain why a test set must remain independent. The introduction revisits these skills in context. If one is unfamiliar, work through the numerical examples with a partner before attempting the notebooks.
+*Developers and data scientists* who can build and train models and are new to oncology. For you, Chapter 1 explains the disease, its treatment and its data, and each later chapter begins with how a measurement is made before turning to how it is modeled.
 
-For clinical readers, follow a single observation through each calculation. Identify the person it belongs to, the unit, the time and what a missing value would mean. For engineering readers, ask a colleague to describe one exception to the clean workflow you infer from the schema. For research readers, decide which part of the variation would persist if you collected the specimens again at a different center.
+*Computational researchers* in genomics, imaging or drug discovery who want a connected view of methods across the field and of the path from a research result to clinical use.
 
-The chapters alternate between analysis and implementation. Work the calculation on paper, predict the direction of the result, then run the lab. A discrepancy is useful. Write down whether it arose from your assumptions, the implementation or a different definition of the target. Each chapter closes with a more demanding problem, a solution to compare with your own and a question for further investigation.
+*Clinical analysts and informaticians* who work with health records and registries and want a rigorous treatment of validation, causal questions and operations.
 
-The institutional map describes areas of study inspired by eight centers. The cases and numerical demonstrations are constructed for teaching. No case represents an actual patient's experience or a center's practice. All named tools and research examples require their own assessment of evidence, intended use and terms.
+*Clinicians* who are asked to evaluate, adopt or help design AI systems. For you, Chapter 2 builds machine learning from first principles, and the mathematics throughout is introduced with worked numerical examples before it is used.
 
-This AI-generated textbook has not received independent clinical peer review. It supplies no clinical protocol or individual medical advice. Keep real records out of the notebooks. Any use in human research or patient care requires appropriate institutional, clinical, statistical, privacy, regulatory and security review. Read current primary sources before relying on a technical or regulatory detail.
+The book is designed to support a one-semester graduate course, and Appendix C gives a syllabus, assessment plan and project.
 
-## How to audit a claim
-“More events were found” sounds like a result. It could describe more complete record linkage, a change in the people reviewed or an increase in illness. In this revision each chapter includes an additional investigation of a choice like this. Follow one example from its input records through the calculation to the narrowest conclusion the evidence supports.
+## What you need to know
 
-The bibliography separates the reading from the evidence inspected for this revision. Select a title to open the reading. Select the status beside its number to open the evidence record, which identifies the material examined and the outstanding checks.
+We assume that you can read Python, and that you have met probability and basic statistics at the level of an introductory course: conditional probability, means and variances, the idea of a confidence interval. Some linear algebra (vectors, matrices and their products) and a little calculus (what a derivative is) are needed for the mathematical passages. Appendix A reviews all of this and fixes the notation used in the book. No prior knowledge of cancer biology or clinical medicine is assumed, and none of machine learning beyond what Chapter 2 supplies.
 
-### Reading the status labels
-Paper indicates that the relevant method was checked in the original paper. Technical identifies a specification, API model, manual or released code. It supports a particular technical detail, sometimes at a different version from the general reading. Author identifies a research group's own project record or abstract. Related indicates a supporting source such as another implementation. Pending marks a reading still awaiting direct review.
+## How the book is organized
 
-The original papers inspected were the contrastive learning and federated averaging studies. Many clinical publications, reporting standards and regulatory documents could not be checked directly. Their entries are leads for further reading. Confirm the original text, version, scope and updates before relying on them.
+The twenty-nine chapters fall into nine parts.
 
-For the journal club, bring one claim, the passage you believe supports it and a statement of what that passage leaves uncertain. A well-documented disagreement is a useful research result.
+**Part I, Foundations** (Chapters 1 to 5), supplies the shared vocabulary: cancer and its care, machine learning, the framing of a clinical question, clinical data and time, and the software frameworks and validation methods used in every later chapter. Read these in order.
+
+**Part II, Risk, Screening and Time** (Chapters 6 and 7), covers the two statistical settings that dominate oncology: rare events and events that unfold over years.
+
+**Part III, Molecular and Imaging Data** (Chapters 8 to 12), moves from the tumor genome through single-cell and multi-omic measurements to radiology and pathology images.
+
+**Part IV, Language and Multimodal Models** (Chapters 13 and 14), covers large language models for clinical text and models that learn jointly from images and language.
+
+**Part V, Therapeutic Discovery and Development** (Chapters 15 and 16), follows a medicine from target identification to post-marketing safety surveillance.
+
+**Part VI, AI in Clinical Practice** (Chapters 17 to 22), takes up decision support, surgery and radiation, blood cancers and cellular therapy, clinical trials and causal evidence, survivorship, and visualization.
+
+**Part VII, Cloud Platforms, Privacy and Operations** (Chapters 23 to 27), builds one governed workload on AWS, Azure and Google Cloud, then turns to privacy, federated learning, and the monitoring and governance of deployed systems.
+
+**Part VIII, Capstone** (Chapter 28), carries a single project from question to decision memo.
+
+**Part IX, Working with an AI Research Workbench** (Chapter 29), shows how to carry out the work of the book with an AI agent that plans, codes and queries scientific databases, using Claude Science as the example, and how to verify what such an agent returns.
+
+After Part I, the parts are largely independent, and the Introduction suggests routes through the book for different readers. Within a chapter, sections build on one another and should be read in sequence.
+
+## How each chapter works
+
+Every chapter has the same anatomy. It opens with a concrete situation and a list of **learning objectives**. Numbered sections then develop the ideas, each new term set in **bold** where it is defined. **Worked examples** carry out calculations by hand with small numbers, so that every formula is seen in use before it appears in code. Shaded boxes mark a *key idea*, a *common pitfall*, a *practice tip*, a *note*, or a *clinical caution*. A section on **emerging directions** surveys what is changing, and a **hands-on lab** walks through complete, runnable code. The chapter closes with a **summary**, a list of **key terms** (collected in the Glossary), **exercises** that range from calculations to design problems, **solutions** to a selection of them (collected at the back of the book), and annotated **further reading**.
+
+Many chapters return to one fictional institution, Wexcombe Cancer Center, and to one deliberately ordinary problem: a small team that can make only a few follow-up telephone calls each morning and wants to make the ones that matter. The Introduction presents the case. We chose it because it is simple enough to hold in mind and rich enough that every theme in the book, from label quality to cloud architecture, turns out to bear on it.
+
+## The companion repository
+
+All code in the book is in the companion repository, <https://github.com/mnescot/cancer-guide>, organized by chapter under `companion/`. Each chapter directory contains the listings as Python files, a Jupyter notebook (`lab.ipynb`) that runs them in order with commentary and a graduate problem, and the Markdown from which the notebook is generated. The listings in the book are copied from these files by the build, so what you read is what runs.
+
+The labs use small synthetic datasets generated in the code. They require no patient data, no cloud account, no graphics processor and no network access, and each runs in seconds on a laptop. That is a deliberate constraint. It means that the labs demonstrate *methods and their failure modes*, with known ground truth, and not the performance of any model on real patients. Where a chapter discusses a large pretrained model or a cloud service, the lab reproduces its essential logic in miniature and the text says what would differ at scale. Appendix B explains how to set up the environment, lists the tested versions, and describes how the book itself is built from source.
+
+## Conventions
+
+`Monospaced type` is used for code, file names and the names of functions and parameters. Mathematical notation is summarized in Appendix A. Displayed equations are numbered within chapters, as are figures, tables, listings and worked examples. Citations appear as numbers in square brackets and refer to the References at the back. Cross-references in the PDF are links.
+
+## The scope of the book and the eight reference centers
+
+To decide what a comprehensive book on this subject should cover, we used as a reference the range of clinical care and research pursued at eight leading cancer centers in the United States: MD Anderson Cancer Center, Memorial Sloan Kettering Cancer Center, Mayo Clinic, Fred Hutchinson Cancer Center, the Johns Hopkins Kimmel Cancer Center, Cleveland Clinic, Dana-Farber Cancer Institute and UPMC Hillman Cancer Center. Between them they span prevention and screening, molecular diagnostics, every treatment modality, cellular therapy and transplantation, pediatric and rare cancers, population science, and care delivered across community networks. Appendix D maps those areas, and the major disease sites, to the chapters of this book. The centers define our scope only. The examples in the book are constructed for teaching; none describes the systems, data or practice of any real institution, and no endorsement by or affiliation with any of them is implied.
+
+## What changed in this edition
+
+This edition is a thorough restructuring. Earlier editions presented each topic as a compact essay that assumed much of the background it needed. In this edition:
+
+- Two new opening chapters provide the oncology and the machine learning on which everything else depends, and an appendix reviews the mathematics.
+- Every chapter has been rewritten as continuous, sectioned exposition in which concepts are defined before they are used, with learning objectives, worked examples, a summary, key terms and graded exercises.
+- The chapters on frameworks and libraries and on the three cloud platforms have been expanded substantially.
+- Chapters are grouped into parts with explicit transitions between them, and material formerly scattered across supplementary sections has been integrated into the chapters where it belongs.
+- A new closing chapter covers the use of an AI research workbench, Claude Science, for the work described throughout the book.
+- The book is typeset by a new open pipeline, with numbered figures, tables, listings and equations, a glossary and an index.
+
+## A caution, stated plainly
+
+This book was drafted and revised with the assistance of AI systems and has not undergone independent clinical peer review. It is a textbook, not a clinical protocol. Nothing in it is medical advice, and none of its code is suitable for use in patient care. The repository file `REFERENCES.md` records which cited sources were checked against the original during editing and which remain to be verified; treat every factual claim about a product, regulation, guideline or published result as a pointer to the primary source, which you should read before relying on it. Cloud services and regulations in particular change faster than books. Any use of these methods with real patient data requires the review of your institution's clinical, statistical, privacy, security and regulatory authorities.
+
+We would be glad to hear of errors. Please open an issue in the companion repository.

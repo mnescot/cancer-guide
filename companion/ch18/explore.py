@@ -1,4 +1,4 @@
-changed = [row for row in cases if review(*row) is None
-           and review(*map(bool, row)) is False]
-print(len(changed))
-assert len(changed) == results.count(None)
+assert curve(a[:, 0]) != curve(b[:, 0])
+c = np.flipud(a)
+assert curve(a[:, 0]) == curve(c[:, 0])
+print("unchanged left margin", curve(c[:, 0]))

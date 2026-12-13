@@ -1,3 +1,3 @@
-assert evidence("P", 4, "d1", 18, 29, "condition Z")
-for key in ("d1", "d2"):
-    print(docs[key][2])
+spacing = np.ones(3)
+assert shift(0) == shift(2)
+print(shift(0), shift(2))

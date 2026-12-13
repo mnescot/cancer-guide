@@ -1,3 +1,4 @@
-assert retrieve(dict(case, marker=None), records) is None
-assert retrieve(dict(case, marker="M2"), records) == []
-print("Incomplete context and empty retrieval distinguished")
+base = sum(r[3] for r in rows) / len(rows)
+for u in (False, True):
+    print(sum(r[3] for r in shortlist(rows, u)) / 3 / base)
+assert base == 4 / 6

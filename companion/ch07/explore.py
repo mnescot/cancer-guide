@@ -1,5 +1,6 @@
-mask = donor == "A"
-more = np.r_[state, state[mask]]
-assert more.mean() > pooled
-assert np.tile(state[mask], 2).mean() == by_donor["A"]
-print(round(more.mean(), 3), round(equal, 3))
+# Relabel deaths as censoring: the result is one minus Kaplan-Meier.
+wrong = [(t, "C" if k == "D" else k) for t, k in rows]
+observed = list(estimate(rows))[-1][3]
+hypothetical = list(estimate(wrong))[-1][3]
+print(observed, hypothetical)
+assert hypothetical > observed

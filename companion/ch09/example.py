@@ -1,17 +1,11 @@
 import numpy as np
 
-a = np.zeros((8, 8, 8), dtype=bool)
-a[2:6, 2:6, 2:6] = True
-spacing = np.array([5., .7, .7])  # z, y, x in mm
-
-
-def shift(axis):
-    b = np.roll(a, 1, axis=axis)
-    dice = 2 * (a & b).sum() / (a.sum() + b.sum())
-    delta = np.argwhere(b).mean(0) - np.argwhere(a).mean(0)
-    return float(dice), round(float(np.linalg.norm(
-        delta * spacing)), 2)
-
-
-print(shift(0), shift(2))
-assert shift(0) == (.75, 5.) and shift(2) == (.75, .7)
+donor = np.repeat(["A", "B", "C"], [100, 10, 10])
+state = np.r_[np.ones(90), np.zeros(10),
+              np.ones(2), np.zeros(8), np.zeros(10)]
+by_donor = {d: float(state[donor == d].mean())
+            for d in np.unique(donor)}
+pooled = state.mean()
+equal = np.mean(list(by_donor.values()))
+print(round(pooled, 3), round(equal, 3))
+assert pooled > .75 and equal < .4

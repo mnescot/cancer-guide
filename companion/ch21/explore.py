@@ -1,3 +1,3 @@
-assert identity(dict(reversed(list(job.items())))) == identity(job)
-assert identity(dict(job, transform="r4")) != identity(job)
-print("new transform schedules new work")
+for value in range(11):
+    print(value, round(change(value), 2))
+assert change(9) == 0

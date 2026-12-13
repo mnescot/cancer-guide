@@ -1,15 +1,22 @@
-def screen(n, prevalence, sensitivity=.90, specificity=.95):
-    tp = n * prevalence * sensitivity
-    fp = n * (1 - prevalence) * (1 - specificity)
-    return tp, fp
+# Hours from a common origin. Last field is the revision.
+rows = [
+    ("x", 1, 3, 7.0, 1),
+    ("x", 1, 9, 8.0, 2),
+    ("y", 2, 4, 5.0, 1),
+    ("y", 2, 6, None, 2),  # withdrawn
+]
 
 
-def net(tp, fp, n, t):
-    assert 0 < t < 1
-    return (tp - fp * t / (1 - t)) / n
+def snapshot(t):
+    seen = {}
+    for key, event, release, value, rev in rows:
+        if release > t:
+            continue
+        if key not in seen or (release, rev) > seen[key][:2]:
+            seen[key] = release, rev, event, value
+    return {k: v for k, (_, _, e, v) in seen.items()
+            if e <= t and v is not None}
 
 
-n = 10_000
-tp, fp = screen(n, .01)
-print(round(tp / (tp + fp), 3), round(net(tp, fp, n, .1), 4))
-assert round(tp + fp) == 585
+print(snapshot(5), snapshot(8))
+assert snapshot(8) == {"x": 7.0}

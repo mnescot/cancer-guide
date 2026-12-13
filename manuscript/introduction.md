@@ -1,82 +1,111 @@
-## Introduction
-On Monday morning a woman returns to a community hospital after treatment for colorectal cancer at a referral center. She had called the referral center over the weekend, but the note about that call will arrive on Tuesday. Her visit to the community hospital will appear only after a monthly exchange. A retrospective extract assembled in June puts the call before the visit. To a model trained in June, the call seems an excellent predictor.
+# Introduction
 
-Now move the clock back to Monday. The scoring service at the referral center sees neither the call nor the visit. A model can assign a risk on the basis of previous care, yet it cannot know that the event it is trying to predict has already happened. On Tuesday an apparently timely alert would in fact be stale. If the community hospital does not participate in the exchange, the example might enter the training set as a negative.
+This introduction does three things. It tells one short story that contains most of the difficulties this book addresses. It introduces the fictional hospital and the running problem to which many chapters return. And it gives a map of the book, with suggested routes for readers of different backgrounds. It uses a few technical terms before they are properly defined; each is explained in Chapter 1 or Chapter 2, and nothing here needs to be mastered before reading on.
 
-This one story contains three learning problems. We might try to reconstruct missing clinical information, predict a future event or improve outcomes by changing a service. Their inputs overlap. Their evidence requirements diverge almost immediately.
+## A Monday morning
 
-Reconstruction can be evaluated by withholding known records under a plausible missingness process. Forecasting requires historical snapshots taken before the future unfolds. Evaluating the service requires a comparison of outcomes under alternative actions. Confusing these tasks leads to precise answers to the wrong questions.
+On a Monday morning a woman returns to her local community hospital, unwell, ten days after an operation for colorectal cancer at a regional cancer center two hours' drive away. She had telephoned the cancer center on Saturday to say that she felt feverish. The nurse who took the call wrote a note, and the note will be filed in the center's record system on Tuesday. The visit to the community hospital will reach the cancer center's records only at the end of the month, when the two institutions exchange data.
 
-The rest of this introduction develops a common notation for moving between the three. It will also explain why the same study can succeed as a prediction exercise, fail as an intervention and still teach the team how to improve its data infrastructure.
+Six months later an analyst at the cancer center assembles a dataset to train a model that predicts which patients will need unplanned hospital care after discharge. In that dataset, the Saturday telephone call sits neatly before the Monday visit. A model trained on it discovers that a weekend call is an excellent predictor of a hospital visit, and its measured performance is very good.
 
-## What the learning algorithm sees
-Let X denote the features available at a decision time, Y the clinical event of interest and R an indicator that the event would be captured if it occurred. Suppose there are no false reports. The recorded outcome Z is the product YR. For a fixed feature profile x, elementary conditional probability gives
+Now return to that Monday, and imagine the model in use. At eight o'clock, when it produces its list of patients at risk, the Saturday note has not yet been filed. The model cannot see the very signal on which its reported performance depended. By the time the note appears on Tuesday, the patient is already in a hospital bed, and an alert would be worse than useless. And if the community hospital had not taken part in the data exchange at all, the visit would never have been recorded: this patient would have entered the training data as someone who did well.
 
-= P(Z=1 | x) = P(Y=1 | x) × P(R=1 | Y=1, x)
+Nothing in this story involves a faulty algorithm. Every record is accurate. What went wrong is that the dataset described what was *eventually known*, and the model had to work with what was *known at the time*. The difference between those two is one of the recurring subjects of this book, and Chapter 4 is devoted to it.
 
-Consider two regions with the same 20% true event probability. The center captures 90% of events locally and 50% elsewhere. A learner that predicts 18% for local residents and 10% elsewhere can be perfectly calibrated against recorded data. The apparent geographic gradient is entirely due to observation.
+## Three questions in one story
 
-Even unlimited training data would identify only the product without further information. A recorded probability of 10% is compatible with a true risk of 10% and complete capture, or 40% and one-quarter capture. This is an identification problem. Larger samples reduce uncertainty around the product without resolving its factors.
+The story also contains three distinct problems that are easily confused, because they use the same data.
 
-A possible remedy is an independent ascertainment study. Sample residents from each region regardless of their model score and reconcile outcomes with another authorized source. If the new source covers only a particular insurer, the study has introduced a new selection problem. Describe its coverage before extrapolating the result.
+The first is to **reconstruct** what happened. Did this patient have an unplanned visit? The cancer center's records are incomplete: care delivered elsewhere arrives late or never. Filling in the picture is a problem of measurement and record linkage. A method for it can be tested by hiding records whose contents are known and seeing whether it recovers them.
 
-The argument also applies to pathology labels conditional on biopsy, drug events conditional on reporting and symptoms conditional on questionnaire return. Throughout the book, ask what had to happen before the learner could see a positive example. Then ask what evidence was needed to assign a negative one.
+The second is to **predict** what will happen. Given what is known at eight o'clock on Monday, which patients are likely to need unplanned care this week? This is a forecasting problem. A method for it can be tested only against snapshots of the data as they stood on past mornings, before the future had unfolded.
 
-## Why a loss function matters
-Assume for a moment that the recorded endpoint is exactly the one we want. For a given profile let q be its event probability. A model predicts p. Squared error is (1-p) squared for an event and p squared otherwise. Weighting these alternatives by their probabilities and completing the square gives
+The third is to **intervene**. If a nurse telephones a patient this morning, will that prevent the visit? This is a question about the effect of an action. It cannot be answered by any amount of accurate prediction, because it asks about something the historical data do not contain: what would have happened to the same patients had they been treated differently. Answering it requires a comparison, ideally one in which chance decides who receives the call.
 
-= q(1-p)² + (1-q)p² = q(1-q) + (p-q)²
+The three problems need different evidence, and a project can succeed at one and fail at another. A model may predict visits well and yet identify patients whose visits no telephone call could have prevented. A study may fail to show that calls help and still reveal that a third of outside visits were never being recorded, which is worth knowing in itself. Much of the craft taught in this book consists of keeping these questions apart, deciding which one is being asked, and collecting the kind of evidence that can answer it. Chapter 2 gives the distinction a formal footing, and Chapter 3 turns it into a procedure for framing a project.
 
-The first term remains even for an oracle that knows q. The second is the price paid for forecasting the wrong probability. At q = 0.20 the oracle's average loss is 0.16. A forecast of 0.50 adds 0.09, giving 0.25. A model forecasting zero for everyone would achieve 80% classification accuracy in this example while assigning impossible odds to every event.
+## Wexcombe Cancer Center and the morning calls
 
-A strictly proper scoring rule [SCORE] makes an honest probability optimal in expectation. Logarithmic loss has the same optimum and penalizes an extremely confident mistake severely. For one observed positive, a forecast of 0.01 costs about 4.61 natural log units. A forecast of 0.50 costs about 0.69. This distinction matters when a rare event is assigned very small probabilities.
+To keep the discussion concrete, many chapters return to one invented institution and one modest service. **Wexcombe Cancer Center** does not exist. It is a mid-sized regional center with an inpatient oncology service, outpatient clinics, and affiliations with community hospitals across a wide rural area. Its problems are typical ones.
 
-Neither score by itself describes the value of the action. Suppose only three people can be called. A strictly increasing transformation of the probabilities leaves their ranking unchanged and can make their squared error much worse. Conversely, a modest average improvement can occur entirely among people too far down the list to affect selection. Chapter 4 works through this tension in screening. Chapter 26 measures it in a constrained service.
+Each morning at 08:00, a nurse-led team at Wexcombe reviews the list of patients who were discharged from the oncology service during the previous twenty-four hours. On a typical day there are about a dozen. The team has time to telephone only a few of them, three on a short-staffed day, to ask about symptoms, check that medications are being taken, and arrange help where needed. The hope is that a timely call will catch a developing problem and prevent an **unplanned acute-care visit**, meaning an emergency department attendance or hospital admission, in the seven days after discharge.
 
-## From a row to a representation
-A specimen may be represented by a vector of measurements, a bag of image patches and several paragraphs. A model makes choices about which distinctions to retain. A mean of tile features discards their locations. A sequence model may retain location while unintentionally encoding the order in which slides were scanned.
+At present the nurses choose whom to call by judgment. The center's leadership asks a question that sounds simple: *could a model help the team choose better?*
 
-For a concrete example let a two-row matrix contain the vectors (2, 0) and (0, 1). A linear score with weights (1, 3) assigns the rows 2 and 3. Averaging the rows before scoring gives 2.5, exactly the average of the scores. This equality follows from distributivity. It fails once the operation includes a nonlinearity.
+Consider what a responsible answer requires.
 
-= max(0, mean(-2, 2)) = 0      mean(max(0, x)) = 1
+- We need to say exactly what is to be predicted, for whom, at what moment, and from what information (Chapter 3).
+- We need to assemble historical data as they stood at 08:00 on each past morning, and not as they were later corrected and completed (Chapter 4).
+- We need a model, a simpler rule to compare it with, and a way of testing both that does not flatter them (Chapters 2 and 5).
+- We need to know how many of the patients who had visits were on the list of three, and whether the predicted probabilities can be believed (Chapter 6), bearing in mind that patients are followed for different lengths of time and that some die (Chapter 7).
+- We need to ask whose visits go unrecorded because they happen at distant hospitals, and whether the model therefore directs calls away from the patients the center knows least about (Chapters 2 and 21).
+- We need to ask whether the nurses, shown the model's list, would act differently, and how the list should be displayed (Chapters 17 and 22).
+- We need the list to be produced reliably every night, on infrastructure that protects patient data, and never to be published half-updated (Chapters 23 to 25).
+- We need to notice when the model stops working, and to have someone with the authority to turn it off (Chapter 27).
+- And at the end we need to know whether patients who are called actually do better, which only a comparative study can show (Chapters 3, 20 and 28).
 
-The second expression uses the same two inputs. If negative and positive patches cancel before the nonlinearity, the aggregate loses a signal that survives when each patch is transformed first. Whether that signal is a rare focus of interest or a staining artifact depends on evidence beyond the matrix.
+Chapter 28 builds the whole service on simulated data, and it ends, deliberately, not with a deployed model but with a decision memo that proposes a prospective study. Arriving at that conclusion for good reasons is what the preceding twenty-seven chapters prepare you to do.
 
-A neural network learns transformations from data. A foundation model brings transformations learned on an earlier corpus. Pretraining shifts part of the study upstream. We need to know what the upstream model saw and which properties its objective rewards. An image and report alignment task can reward the hospital's formatting conventions just as readily as morphology.
+The morning call service is a small problem, and it was chosen for that reason. Its smallness lets us follow every consequence of a design choice. Most chapters, however, are about quite different applications, such as reading a mammogram, interpreting a tumor's genome, segmenting an organ for radiotherapy or screening a library of molecules, and each has its own central example. The same questions recur in all of them. Who or what is the unit being predicted? What was known, and when? What process produced the labels? Against what is the model being compared? What action follows, and what is the evidence that the action helps?
 
-Before adding another modality, ask what ambiguity it could resolve. A missing piece of evidence that would change a decision is a stronger motivation than a gain on an unrelated benchmark. Chapters 6 through 12 trace this question from a specimen to a multimodal model.
+## Five ideas that run through the book
 
-## From prediction to an intervention
-Let Y(1) be the outcome under an offered review and Y(0) the outcome under the comparison service. An outcome of one denotes an undesirable event. A useful conditional contrast is the expected reduction in events for a group with features x.
+It may help to have the book's main arguments stated in advance. Each will be developed with care later; for now they are signposts.
 
-= b(x) = E[Y(0) | X=x] - E[Y(1) | X=x]
+**The record is not the patient.** Clinical data are a by-product of care. What is recorded depends on who was tested, by which instrument, at which hospital, and on whether they came back. A model learns these processes along with the biology. Chapter 1 shows this with cancer staging; Chapter 2 gives the general argument.
 
-Only one outcome is observed per episode. Suppose staff tend to call people in greatest distress. If visits occur in 30% of those called and 10% of those left uncalled, the observed difference is compatible with help, harm or no effect. The called group might otherwise have experienced a 50% visit rate. No comparison of model fit can recover that missing number unaided.
+**Time has more than one clock.** An event has a time at which it happened and a time at which a given system came to know of it. A model can be trusted in use only if it was trained and tested on what was known at the moment of prediction. Chapter 4 makes this precise.
 
-Random assignment can make the groups comparable in expectation. Where that design is unavailable, observational identification requires defensible assumptions about assignment, measurements, overlap and the versions of the intervention. A text message with no reply option and a conversation with an interpreter are different versions of outreach. A binary contact flag obscures the distinction.
+**The unit of analysis decides what counts as evidence.** Ten thousand image patches from fifty patients are fifty independent observations, not ten thousand. Splitting data, estimating uncertainty and comparing models all depend on identifying the independent unit correctly. Chapter 5 introduces the principle, and Chapters 8 to 12 apply it to cells, slides and scans.
 
-Scarcity introduces another complication. A call to one person can displace another. The outcome for a person may depend on the assignment of the entire queue. A service-level comparison can capture displaced work and shared staffing effects that an isolated patient comparison leaves out.
+**Prediction is not intervention.** Knowing who is at risk is different from knowing whom an action will help. Many clinical AI projects are prediction projects presented as though they answered an intervention question. Chapters 2, 3 and 20 develop the distinction.
 
-We will first evaluate how well a queue covers recorded events. Only after examining measurement, design and feasibility can we return to the question of benefit. This separation is the reason the last chapter ends with a proposed comparative study even though its code runs successfully.
+**A model is part of a service.** A prediction has value only through what people do with it, within the capacity they have, using systems that must keep working. Evaluation therefore extends beyond the model to the workflow, the display, the infrastructure and the governance around it. Parts VI and VII are about this.
 
-## A semester of investigation
-In weeks 1 and 2, use Chapters 1 through 3 to define a question, draw an episode timeline and construct a deliberately misleading validation split. Exchange data contracts with another team. A reader should be able to reconstruct your cohort without asking what you meant by a completed test.
+## A map of the book
 
-In weeks 3 and 4, study Chapters 4 and 5. Submit a screening calculation and a competing-event analysis. Identify one plausible observation process that could reverse your conclusion. In weeks 5 through 7, work through Chapters 6 through 12 in pairs. Choose two modalities and trace a single source of variation across both. Defend the unit of replication.
+**Part I: Foundations.** Chapter 1 introduces cancer for computational readers: its biology, how it is diagnosed, staged and treated, the path a patient follows, and the kinds of data produced along the way. Chapter 2 introduces machine learning for clinical readers, from logistic regression to foundation models, and ends with the observation process and the three kinds of question. Chapter 3 shows how to frame a clinical question as a specification that can be built and evaluated. Chapter 4 covers clinical data, the standards used to exchange them, and the handling of time. Chapter 5 surveys the software frameworks and libraries used throughout the book and the validation methods (grouped and temporal splits, nested cross-validation, the bootstrap) on which honest evaluation rests.
 
-Weeks 8 through 10 move from evidence to action. Use Chapters 13 through 19 to critique a published study, formulate an estimand and write a trial or service evaluation protocol. Assign one team member to represent a patient whose records are incomplete. Require a change to the design in response to that perspective.
+**Part II: Risk, Screening and Time.** Chapter 6 treats screening and early detection, where the condition sought is rare and most positive results are false alarms. Chapter 7 treats survival analysis, where patients are followed for different lengths of time and may experience competing events.
 
-In weeks 11 and 12, build a review display and design a deployment on one provider using Chapters 20 through 24. Ask a second team to reproduce your result on paper using a different provider. Explain what remains portable. In weeks 13 and 14 use Chapters 25 and 26 to rehearse an incident, run the capstone and defend a decision about further evaluation.
+**Part III: Molecular and Imaging Data.** Chapter 8 covers cancer genomics, from sequencing to the interpretation of variants. Chapter 9 covers single-cell and spatial measurements. Chapter 10 covers the integration of several molecular data types. Chapter 11 covers radiology and Chapter 12 computational pathology. Each begins with how the measurement is made, because that determines which analyses are valid.
 
-Keep a single research record throughout. Each revision should show the assumption that changed, the evidence behind it and the downstream conclusions affected. The most valuable final submission may be a well-supported decision to stop. The companion repository includes a grading guide for the research record, executable work and oral defense.
+**Part IV: Language and Multimodal Models.** Chapter 13 covers large language models applied to clinical text, including retrieval, grounding, extraction and agents. Chapter 14 covers models that learn from images and text together.
 
-## A first reproducibility check
-Create a local Python 3.12 environment using the repository instructions. The examples run on a CPU. The first chapter uses only the standard library. From the repository root, run the complete first experiment with the command below. It executes the same sequence as the corresponding notebook.
+**Part V: Therapeutic Discovery and Development.** Chapter 15 covers machine learning in drug discovery. Chapter 16 covers drug development and the surveillance of safety after approval.
 
-= python tools/run_chapter.py 1
+**Part VI: AI in Clinical Practice.** Chapter 17 covers precision oncology and clinical decision support. Chapter 18 covers surgery and radiation oncology. Chapter 19 covers blood cancers and cellular therapy. Chapter 20 covers clinical trials and methods for causal inference. Chapter 21 covers survivorship, supportive care and patient-reported outcomes. Chapter 22 covers visualization, the surface through which clinicians meet every model in the book.
 
-Read the output as two proposed two-person lists and two expected reductions in events under fictional assumptions. The highest-risk pair is AC, with an expected reduction of 0.03. The largest-benefit pair is BD, with a reduction of 0.17. A discrepancy here calls for checking the input vectors and their order before drawing any substantive conclusion.
+**Part VII: Cloud Platforms, Privacy and Operations.** Chapters 23, 24 and 25 implement one workload on Amazon Web Services, Microsoft Azure and Google Cloud, each chapter emphasizing a different aspect of running clinical AI in the cloud. Chapter 26 covers privacy and learning across institutions without pooling data. Chapter 27 covers monitoring, operations and governance.
 
-In each chapter, distinguish the initial example, the extension that reuses its variables and any additional implementation. The notebooks run from top to bottom. Attempt the graduate problem before scrolling to its solution. For each original investigation, change one assumption, predict what should happen and explain any difference from that prediction.
+**Part VIII: Capstone.** Chapter 28 builds the Wexcombe morning call service from question to decision memo.
 
-Numbers in square brackets identify readings. Select one to open its entry in the bibliography, then follow the title to the reading or the status to the review record. The chapter's laboratory page links to its notebook. The subject index points to chapter openings, and the PDF outline exposes individual topics. The following pages offer two other entry points through the material, organized by institutions and by disease services.
+**Part IX: Working with an AI Research Workbench.** Chapter 29 revisits the whole book from the position of a scientist directing an AI agent, using Claude Science as the example. It sets out what data may enter such a tool, how to specify an analysis, and why checking that a report matches what was run is different from checking that the right thing was run.
+
+## Routes through the book
+
+Everyone should read Part I. Clinicians may skim Chapter 1, and experienced machine learning practitioners may skim the first eight sections of Chapter 2, though both chapters establish terms and examples that later chapters assume. After Part I, the following routes suit particular interests. Chapter 28 is a fitting end to any of them, and Chapter 29 is relevant to every reader who expects to work with AI assistants.
+
+| Reader's interest | Chapters after Part I |
+|---|---|
+| Clinical prediction and decision support | 6, 7, 13, 17, 20, 21, 22, 27 |
+| Genomics and molecular data | 6, 7, 8, 9, 10, 15, 17 |
+| Imaging: radiology and pathology | 6, 11, 12, 14, 18, 22 |
+| Language models and clinical text | 13, 14, 17, 20, 27 |
+| Drug discovery and development | 7, 8, 10, 15, 16, 20 |
+| Engineering, platforms and operations | 13, 22, 23, 24, 25, 26, 27 |
+| A one-semester survey course | All parts, on the schedule in Appendix C |
+
+## How to study from this book
+
+The book rewards active reading. Three habits will help.
+
+*Work the examples by hand.* The worked examples use small numbers so that every step can be checked with a calculator. Cover the solution, attempt the calculation, and compare. A formula that you have computed once is far easier to recognize in code.
+
+*Predict before you run.* Before executing a cell in a lab, write down what you expect: the direction of an effect, the rough size of a number. When the result differs from your prediction, work out whether your reasoning, your assumptions or your reading of the code was at fault. Those moments are where most of the learning happens.
+
+*Change one thing.* Each lab is small enough to modify. Alter a sample size, a threshold or an assumption, and see whether the conclusion survives. Several exercises ask for exactly this.
+
+Readers from different disciplines should, where possible, work together. The questions a clinician asks of a dataset ("who would have been sent for this test?") and those an engineer asks ("what happens if this job runs twice?") are both indispensable, and each tends to be invisible from the other's position. The book is, in the end, an argument that clinical AI is built well only when those questions are asked in the same room.
+
+We begin with the disease itself.

@@ -1,15 +1,25 @@
-from math import exp, log, sqrt
+import numpy as np
+
+image = np.array([[1., 0.], [.8, .6], [0., 1.]])
+text = np.array([[.8, .6], [1., 0.], [0., 1.]])
+sim = image @ text.T
 
 
-def reporting(a, b, c, d):
-    cells = (a, b, c, d)
-    if min(cells) <= 0:
-        raise ValueError("sparse table requires review")
-    r = a * d / (b * c)
-    se = sqrt(sum(1 / x for x in cells))
-    return tuple(round(exp(log(r) + z * se), 2)
-                 for z in (-1.96, 0, 1.96))
+def contrast(s, temperature):
+    if not np.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be positive")
+    if s.ndim != 2 or not len(s) or s.shape[0] != s.shape[1]:
+        raise ValueError("expected a square matrix")
+    if not np.isfinite(s).all():
+        raise ValueError("expected finite similarity")
+    z = s / temperature
+    log_den = np.logaddexp.reduce(z, axis=1)
+    return (log_den - z.diagonal()).mean()
 
 
-print(reporting(8, 92, 20, 480))
-assert reporting(8, 92, 20, 480)[1] == 2.09
+def loss(t):
+    return (contrast(sim, t) + contrast(sim.T, t)) / 2
+
+
+print(sim, round(loss(.1), 3))
+assert list(sim.argmax(axis=1)) == [1, 0, 2]

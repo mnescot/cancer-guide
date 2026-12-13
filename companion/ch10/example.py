@@ -1,18 +1,18 @@
 import numpy as np
 
-
-def pool(h, scores):
-    if h.ndim != 2 or not h.size or scores.shape != (len(h),):
-        raise ValueError("check bag and scores")
-    if not np.isfinite(scores).all() or not np.isfinite(h).all():
-        raise ValueError("nonfinite tile data")
-    a = np.exp(scores - np.max(scores))
-    a /= a.sum()
-    return a @ h, a
+# Two imaginary risk models, already evaluated out of fold.
+scores = np.array([[.1, .3], [.8, np.nan],
+                   [np.nan, .6], [np.nan, np.nan]])
 
 
-h = np.array([[1., 0.], [0., 1.]])
-s = np.array([0., 1.])
-z, weights = pool(h, s)
-print(z.round(3), weights.round(3))
-assert np.allclose(pool(h[::-1], s[::-1])[0], z)
+def combine(x):
+    if np.any((x < 0) | (x > 1)):
+        raise ValueError("expected probabilities or NaN")
+    n = np.isfinite(x).sum(axis=1)
+    return np.divide(np.nansum(x, axis=1), n,
+                     where=n > 0, out=np.full(len(x), np.nan))
+
+
+p = combine(scores)
+print(p, "coverage", np.isfinite(p).mean())
+assert np.isnan(p[-1])

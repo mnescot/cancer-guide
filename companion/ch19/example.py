@@ -1,16 +1,15 @@
-import numpy as np
-
-# Fictional burden scale, 0 to 10. Higher means worse.
-before = np.array([4, 5, 6, 7, 8])
-after = np.array([3., 4., 5., np.nan, np.nan])
-observed = np.isfinite(after)
+# Simulated alert hours and adjudicated episode onsets.
+alerts = [1, 2, 3, 15, 32, 33]
+onsets = [5, 21, 48]
 
 
-def change(fill):
-    completed = np.where(observed, after, fill)
-    return float(np.mean(completed - before))
+def summarize(hours, events, window):
+    hits = [any(e - window <= t < e for t in hours)
+            for e in events]
+    false = sum(not any(e - window <= t < e for e in events)
+                for t in hours)
+    return sum(hits), len(events), false
 
 
-print("paired", (after[observed] - before[observed]).mean())
-print("bounds", change(0), change(10))
-assert change(0) < 0 < change(10)
+print(summarize(alerts, onsets, 6))
+assert summarize(alerts, onsets, 6) == (2, 3, 2)

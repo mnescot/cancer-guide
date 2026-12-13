@@ -1,23 +1,15 @@
-from itertools import product
+import numpy as np
+
+# Arbitrary unitless fields, unrelated to clinical settings.
+a = np.array([[0., 0., 1.], [0., 1., 1.]])
+b = np.fliplr(a)
 
 
-def conjunction(items):
-    if False in items:
-        return False
-    return None if None in items else True
+def curve(field):
+    return [(field >= t).mean() for t in (.25, .5, .75)]
 
 
-def disjunction(items):
-    if True in items:
-        return True
-    return None if None in items else False
-
-
-def review(a, b, c):
-    return conjunction([a, disjunction([b, c])])
-
-
-cases = list(product([True, False, None], repeat=3))
-results = [review(*row) for row in cases]
-print(results.count(True), results.count(None))
-assert review(True, False, None) is None
+print(curve(a), curve(b))
+print("left edge", a[:, 0].mean(), b[:, 0].mean())
+assert curve(a) == curve(b)
+assert not np.array_equal(a, b)

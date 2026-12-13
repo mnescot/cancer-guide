@@ -1,23 +1,22 @@
-from math import isfinite
+import numpy as np
+from sklearn.model_selection import GroupKFold, KFold
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import cross_val_score
 
-# R is relapse, D is death first, C is censoring.
-rows = [(1, "D"), (2, "R"), (2, "C"), (3, "R"), (4, "C")]
-
-
-def estimate(rows):
-    if any(not isfinite(t) or t < 0 or k not in {"R", "D", "C"}
-           for t, k in rows):
-        raise ValueError("unexpected time or event")
-    s, r, d = 1., 0., 0.
-    for t in sorted({time for time, _ in rows}):
-        n = sum(time >= t for time, _ in rows)
-        events = [kind for time, kind in rows if time == t]
-        a, b = events.count("R"), events.count("D")
-        r += s * a / n
-        d += s * b / n
-        s *= 1 - (a + b) / n
-        assert abs(s + r + d - 1) < 1e-10
-        yield t, n, round(s, 3), round(r, 3), round(d, 3)
+rng = np.random.default_rng(42)
+person = np.repeat(np.arange(80), 4)
+X = rng.normal(size=(80, 6))[person]
+y = rng.integers(0, 2, size=80)[person]
 
 
-print(list(estimate(rows))[-1])
+def accuracy(cv):
+    model = KNeighborsClassifier(n_neighbors=1)
+    groups = person if isinstance(cv, GroupKFold) else None
+    scores = cross_val_score(model, X, y, groups=groups, cv=cv)
+    return round(float(scores.mean()), 3)
+
+
+naive = accuracy(KFold(4, shuffle=True, random_state=3))
+grouped = accuracy(GroupKFold(4))
+print(naive, grouped)
+assert naive > grouped + 0.2

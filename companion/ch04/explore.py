@@ -1,4 +1,10 @@
-for p in (.001, .01, .05):
-    tp, fp = screen(n, p)
-    print(p, round(net(tp, fp, n, .1), 5), round(net(n*p, n*(1-p), n, .1), 5))
-assert net(*screen(n, .001), n, .1) < 0
+rows.reverse()
+assert snapshot(6) == {"x": 7.0}
+assert snapshot(9) == {"x": 8.0}
+print(snapshot(9))
+
+# Revised date makes the old result ineligible at hour 8.
+rows.extend([("z", 1, 2, 4.0, 1), ("z", 9, 7, 5.0, 2)])
+assert snapshot(6)["z"] == 4.0
+assert "z" not in snapshot(8)
+assert snapshot(9)["z"] == 5.0

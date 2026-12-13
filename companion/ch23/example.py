@@ -1,19 +1,17 @@
-from datetime import date
+import hashlib
+import json
 
-# Illustrative partition inventory, bytes in GiB units.
-parts = {date(2025, 1, d): 4 for d in range(1, 11)}
-
-
-def estimate(start, stop, cap):
-    if stop <= start or type(cap) is not int or cap < 0:
-        raise ValueError("invalid date range or cap")
-    amount = sum(v for k, v in parts.items() if start <= k < stop)
-    if amount > cap:
-        raise ValueError("scan exceeds project budget")
-    return amount
+job = dict(bucket="demo", key="part-4", version="v2",
+           transform="r3", model="digest-A")
 
 
-start = date(2025, 1, 2)
-stop = date(2025, 1, 5)
-print(estimate(start, stop, 12))
-assert estimate(start, stop, 12) == 12
+def identity(spec):
+    raw = json.dumps(spec, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+ledger = {}
+for event in [job, job.copy(), dict(job, version="v3")]:
+    ledger.setdefault(identity(event), "pending")
+print(len(ledger), identity(job)[:12])
+assert len(ledger) == 2

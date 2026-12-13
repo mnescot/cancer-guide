@@ -1,4 +1,8 @@
-for key in record:
-    assert not release({k: v for k, v in record.items() if k != key})
-assert release(dict(record, image="sha256:" + "b"*64))
-print("format alone cannot authenticate a build")
+from io import StringIO
+out = StringIO()
+fig.savefig(out, format="svg")
+assert "<svg" in out.getvalue()
+m, rate = 100, .7
+width = 2*z*np.sqrt(rate*(1-rate)/m + z**2/(4*m*m))/(1+z**2/m)
+print(round(width, 2))
+assert width < 2*half[-1]

@@ -1,15 +1,20 @@
-# Simulated alert hours and adjudicated episode onsets.
-alerts = [1, 2, 3, 15, 32, 33]
-onsets = [5, 21, 48]
+case = {"disease": "H1", "marker": "M1", "period": 4}
+records = [
+    ("A", "H2", "M1", 2, 6),
+    ("B", "H1", "M1", 2, 4),
+    ("C", "H1", "M1", 3, 6),
+]
 
 
-def summarize(hours, events, window):
-    hits = [any(e - window <= t < e for t in hours)
-            for e in events]
-    false = sum(not any(e - window <= t < e for e in events)
-                for t in hours)
-    return sum(hits), len(events), false
+def retrieve(c, records):
+    if not c.get("disease") or not c.get("marker"):
+        return None
+    if type(c.get("period")) is not int:
+        return None
+    return [key for key, disease, marker, begin, end in records
+            if c["disease"] == disease and c["marker"] == marker
+            and begin <= c["period"] < end]
 
 
-print(summarize(alerts, onsets, 6))
-assert summarize(alerts, onsets, 6) == (2, 3, 2)
+print(retrieve(case, records))
+assert retrieve(case, records) == ["C"]
